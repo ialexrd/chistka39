@@ -721,6 +721,19 @@ table.pc-list td{ padding: 0; white-space: nowrap; color: var(--color-primary); 
   .pc-foot{ flex-direction: column; align-items: flex-start; padding: 0 4px; gap: 8px; }
   .pc-foot .svc-price{ font-size: 17px; }
   .pc-foot .svc-btn{ font-size: 13px; padding: 8px 12px; }
+  .pc-card-photo:has(.svc-btn[data-popup-order]){ padding-bottom: 16px; }
+  .pc-foot .svc-btn[data-popup-order]{
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    justify-content: center;
+    padding: 4px 6px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+  .pc-foot .svc-btn[data-popup-order] svg{ display: none; }
 }
 
 /* Остальные страницы: секции как бенто-панели на сером фоне */

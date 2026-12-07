@@ -42,7 +42,7 @@
   });
 
   // Кнопка «Оставить заявку» на карточке вида — подставляем его в комментарий формы
-  document.querySelectorAll('[data-order-item]').forEach(function (btn) {
+  document.querySelectorAll('[data-order-item]:not([data-popup-order])').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var comment = document.querySelector('#f-comment');
       if (comment) comment.value = btn.getAttribute('data-order-item') + '. ' + comment.value.replace(/^[^.]*\. /, '');
@@ -74,7 +74,11 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
     document.querySelectorAll('[data-popup-order]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        orderModal.querySelector('[name="comment"]').value = btn.getAttribute('data-order-item') || '';
+        openModal();
+      });
     });
     orderModal.addEventListener('click', function (e) {
       if (e.target.closest('[data-modal-close]')) closeModal();
@@ -108,7 +112,7 @@
       if (ok) {
         // После успешной отправки — на страницу благодарности (сначала отдаём цель в Метрику)
         goal('lead_form', { form: data.form }, function () { location.href = '/spasibo'; });
-        successBox.textContent = 'Спасибо! Заявка принята, перезвоним в ближайшее время. Если срочно — позвоните нам.';
+        successBox.textContent = 'Спасибо! Мы свяжемся с вами, чтобы уточнить детали и рассчитать стоимость.';
         if (form && form.hasAttribute('data-order-form')) form.reset();
       } else {
         var lines = [data.form];
@@ -498,12 +502,14 @@
 (function () {
   var bar = document.querySelector('.sticky-cta-home');
   if (!bar) return;
-  var target = document.getElementById('uslugi');
+  var heroActions = document.querySelector('.hero-cta-row');
   var ticking = false;
   function update() {
     ticking = false;
-    var h = window.innerHeight;
-    var show = target ? target.getBoundingClientRect().top < h * 0.85 : window.scrollY > h * 0.6;
+    var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var show = maxScroll <= 1 || (heroActions
+      ? heroActions.getBoundingClientRect().bottom <= 0 || window.scrollY >= maxScroll - 1
+      : window.scrollY >= Math.min(120, maxScroll / 2));
     bar.classList.toggle('is-visible', show);
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

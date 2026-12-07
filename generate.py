@@ -1499,7 +1499,7 @@ def footer(current_path=""):
         <p class="footer-msg"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="16" height="16" loading="lazy"> <a href="{SITE["telegram"]}" target="_blank" rel="noopener">Написать в Telegram</a></p>
         <p>{icon("clock", 15)} {esc(SITE["work_hours"])}</p>
         <p>{icon("mappin", 15)} {esc(SITE["address_text"])}</p>
-        <a href="#zayavka" class="btn btn-green footer-order-btn" data-popup-order>Оставить заявку и получить скидку</a>
+        <a href="#zayavka" class="btn btn-green footer-order-btn" data-popup-order>{PRICE_CTA}</a>
       </div>
     </div>
     <div class="chip-row footer-districts">{district_chips}</div>
@@ -1515,9 +1515,9 @@ def footer(current_path=""):
 def sticky_cta(current_path):
     if True:
         return f"""<div class="sticky-cta sticky-cta-home">
-  <a href="#zayavka" class="btn btn-primary" data-popup-order>Оставить заявку</a>
+  <a href="#zayavka" class="btn btn-primary" data-popup-order>Рассчитать стоимость</a>
   <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-max.png")}" alt="Значок MAX" width="22" height="22"> Max</a>
-  <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-telegram.png")}" alt="Значок Telegram" width="22" height="22"> Telegram</a>
+  <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger" aria-label="Telegram"><img src="{asset("assets/img/icon-telegram.png")}" alt="" width="22" height="22"> Tg</a>
 </div>"""
     return f"""<div class="sticky-cta">
   <a href="tel:{SITE["phone_tel"]}" class="btn btn-primary" data-track-call>{icon("phone", 16)} Позвонить</a>
@@ -1726,8 +1726,7 @@ def order_form_panel(preselect_slug=None):
     )
     return f"""
 <div class="order-panel">
-  <h3>Оставить заявку на выезд мастера</h3>
-  <p class="muted">Ответим и рассчитаем стоимость в течение 15 минут в рабочее время.</p>
+  <h3>Для точного расчёта стоимости</h3>
   <form data-order-form>
     <div class="form-row">
       <div class="field">
@@ -1748,25 +1747,28 @@ def order_form_panel(preselect_slug=None):
     </div>
     <div class="field" style="margin-bottom:14px">
       <label for="f-comment">Комментарий</label>
-      <textarea id="f-comment" name="comment" rows="3" placeholder="Адрес, удобное время, детали заказа"></textarea>
+      <textarea id="f-comment" name="comment" rows="3" placeholder="Что нужно почистить?"></textarea>
     </div>
     {consent_html("f-consent")}
     <div class="form-gift">{icon("spark", 16)} Получите скидку 10% на первый заказ</div>
-    <button type="submit" class="btn btn-primary btn-block">Отправить заявку и рассчитать стоимость</button>
+    <button type="submit" class="btn btn-primary btn-block">Запросить расчёт</button>
     <div class="form-success"></div>
   </form>
 </div>
 """
 
-def order_dark_inner(prefix, title_tag="h2", title_id=""):
+PRICE_CTA = "Рассчитать стоимость с учётом скидки"
+PRICE_HEADING = "Узнайте стоимость чистки с учётом скидки"
+PRICE_LEAD = "Оставьте телефон. Мы перезвоним, уточним, что нужно почистить, и назовём стоимость с учётом скидки."
+
+def order_dark_inner(prefix, title_tag="h2", title_id="", modal=False):
     """Тёмный блок заявки: преимущества слева, форма справа. Используется
     в конце главной и во всплывающем окне (кнопки «Вызвать мастера» и
     «Оставить заявку»)."""
     tid = f' id="{title_id}"' if title_id else ""
     return f"""      <div class="order-dark-text">
-        <span class="order-pill">Перезвоним за 5 минут</span>
-        <{title_tag}{tid}>Запишитесь на удобное время</{title_tag}>
-        <p class="order-lead">Оставьте заявку — подберём дату и время выезда, перезвоним и подтвердим стоимость.</p>
+        <{title_tag}{tid}>{"Для точного расчёта стоимости" if modal else PRICE_HEADING}</{title_tag}>
+        <p class="order-lead">{PRICE_LEAD}</p>
         <ul class="order-checks">
           <li>{icon("check", 18)}<span>Выезд по Калининграду бесплатно</span></li>
           <li>{icon("check", 18)}<span>Оплата после результата</span></li>
@@ -1775,7 +1777,7 @@ def order_dark_inner(prefix, title_tag="h2", title_id=""):
         </ul>
       </div>
       <div class="order-card">
-        <form data-order-form>
+        <form data-order-form>{'<input type="hidden" name="comment">' if modal else ''}
           <div class="field">
             <label for="{prefix}-name">Имя</label>
             <input id="{prefix}-name" name="name" type="text" placeholder="Как к вам обращаться" required>
@@ -1784,7 +1786,7 @@ def order_dark_inner(prefix, title_tag="h2", title_id=""):
             <label for="{prefix}-phone">Телефон</label>
             <input id="{prefix}-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">Оставить заявку</button>
+          <button type="submit" class="btn btn-primary btn-block">Запросить расчёт</button>
           {consent_html(prefix + "-consent")}
           <div class="form-success"></div>
         </form>
@@ -1795,7 +1797,7 @@ def order_modal():
   <div class="order-modal-backdrop" data-modal-close></div>
   <div class="order-modal-dialog bento-panel order-dark" role="dialog" aria-modal="true" aria-labelledby="m-title">
     <button type="button" class="order-modal-close" data-modal-close aria-label="Закрыть">&times;</button>
-{order_dark_inner("m", "h2", "m-title")}
+{order_dark_inner("m", "h2", "m-title", modal=True)}
   </div>
 </div>"""
 
@@ -1961,7 +1963,7 @@ def hero_cta(order_href="#zayavka"):
     """Кнопки первого экрана: заявка + мессенджеры Max и Telegram."""
     return f"""
       <div class="hero-cta-row">
-        <a href="{order_href}" class="btn btn-primary" data-popup-order>Оставить заявку</a>
+        <a href="{order_href}" class="btn btn-primary" data-popup-order>{PRICE_CTA}</a>
         <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-max.png")}" alt="Значок MAX" width="24" height="24"> Max</a>
         <a href="{SITE["telegram"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-telegram.png")}" alt="Значок Telegram" width="24" height="24"> Telegram</a>
       </div>"""
@@ -2134,11 +2136,14 @@ def service_prices(s):
         cards = []
         for name, img, price, desc in s["types"]:
             q = '<span class="type-card-question" aria-hidden="true">?</span>' if price == "цена по фото" else ""
+            sofa_card = s["slug"] == "divana"
+            action = "Рассчитать стоимость" if sofa_card else "Заказать"
+            popup = " data-popup-order" if sofa_card else ""
             cards.append(f"""<div class="pc-card pc-card-photo">
   <div class="pc-media"><img src="{asset("assets/img/" + img)}" alt="{esc(name)} — химчистка в Калининграде" width="800" height="600" loading="lazy">{q}</div>
   <h3>{esc(name)}</h3>
   <p>{esc(desc)}</p>
-  <div class="pc-foot"><span class="svc-price">{esc(price)}</span><a href="#zayavka" class="svc-btn" data-order-item="{esc(name)}">Заказать {icon("chevron", 15)}</a></div>
+  <div class="pc-foot"><span class="svc-price">{esc(price)}</span><a href="#zayavka" class="svc-btn" data-order-item="{esc(name)}"{popup}>{action} {icon("chevron", 15)}</a></div>
 </div>""")
         cols = " pc-grid-3" if len(cards) % 3 == 0 else ""
         type_cards = f'<div class="pc-grid{cols}">{"".join(cards)}</div>'
@@ -2390,9 +2395,8 @@ def render_service_page(s):
 <section class="section section-soft" id="zayavka">
   <div class="container two-col">
     <div>
-      <span class="tag">Заявка на выезд</span>
-      <h2>Закажите {esc(s["acc"])} на удобное время</h2>
-      <p>Оставьте заявку, и мы перезвоним, чтобы уточнить адрес, объём работ и записать мастера. Также можно сразу позвонить или написать в Max или Telegram.</p>
+      <h2>{PRICE_HEADING}</h2>
+      <p>{PRICE_LEAD}</p>
       <div class="badge-list">
         <span class="badge">{icon("clock",14)} Выезд в день обращения</span>
         <span class="badge">{icon("shield",14)} Гарантия результата</span>
@@ -2996,7 +3000,7 @@ def render_kontakty():
         breadcrumbs_html(breadcrumbs)
         + hero
         + f'<section class="section"><div class="container">{info_cards}{districts}</div></section>'
-        + f'<section class="section section-soft" id="zayavka"><div class="container two-col"><div><h2>Оставить заявку</h2><p>Заполните форму — перезвоним для уточнения деталей и запишем мастера на удобное время.</p></div>{order_form_panel()}</div></section>'
+        + f'<section class="section section-soft" id="zayavka"><div class="container two-col"><div><h2>{PRICE_HEADING}</h2><p>{PRICE_LEAD}</p></div>{order_form_panel()}</div></section>'
     )
     schemas = [breadcrumb_schema(breadcrumbs), local_business_schema()]
     return path, page_shell(
@@ -3370,8 +3374,8 @@ def render_spasibo():
     <div class="thanks-card">
       <div class="thanks-check">{icon("check", 46)}</div>
       <span class="eyebrow">{icon("mappin", 15)} Заявка отправлена</span>
-      <h1>Спасибо, заявка принята</h1>
-      <p class="thanks-lead">Менеджер перезвонит в ближайшее время, уточнит детали и назовёт стоимость. Работаем ежедневно с 9:00 до 21:00.</p>
+      <h1>Спасибо!</h1>
+      <p class="thanks-lead">Мы свяжемся с вами, чтобы уточнить детали и рассчитать стоимость.</p>
       <div class="thanks-cta">
         <a href="tel:{SITE["phone_tel"]}" class="btn btn-primary">{icon("phone", 18)} {esc(SITE["phone_display"])}</a>
         <a href="{SITE["max"]}" target="_blank" rel="noopener" class="btn btn-ghost btn-messenger"><img src="{asset("assets/img/icon-max.png")}" alt="Значок MAX" width="24" height="24"> Max</a>
