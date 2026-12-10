@@ -2532,6 +2532,19 @@ document.querySelectorAll('.ba').forEach(function(el){
 });
 </script>"""
 
+def results_gallery(*, show_videos=False, spaced=False):
+    heading_class = " ba-head" if spaced else ""
+    ba_cards = "".join(ba_card(i, name) for i, name in enumerate(BA_NAMES, 1))
+    videos = home_video_block() if show_videos else ""
+    return f"""      <div class="bento-head{heading_class}">
+        <span class="bento-label">До и после</span>
+        <h2>Результаты наших работ</h2>
+        <p class="bento-sub">Потяните ползунок, чтобы сравнить мебель до и после химчистки.</p>
+      </div>
+      <div class="ba-grid">{ba_cards}
+      </div>
+      <p class="ba-more"><a class="btn btn-ghost" href="nashi-raboty.html">Все работы с описанием {icon("chevron", 16)}</a></p>{videos}"""
+
 def home_parts(*, show_videos=False):
     """Блоки главной: используются на главной и на страницах услуг."""
     hero = f"""
@@ -2663,9 +2676,6 @@ def home_parts(*, show_videos=False):
 </section>
 """
 
-    ba_cards = "".join(ba_card(i, n) for i, n in enumerate(BA_NAMES, 1))
-    videos = home_video_block() if show_videos else ""
-
     benefits = f"""
 <section class="home-bento home-why">
   <div class="container">
@@ -2680,14 +2690,7 @@ def home_parts(*, show_videos=False):
         <div class="bento-card why-card"><div class="why-icon">{gicon("shield",28)}</div><h3>Гарантия на работы</h3><p>Если результат вас не устроит, вернёмся и переделаем проблемный участок.</p></div>
         <div class="bento-card why-card"><div class="why-icon">{gicon("clock",28)}</div><h3>Выезд в день обращения</h3><p>В большинстве случаев мастер приезжает в течение нескольких часов после заявки.</p></div>
       </div>
-      <div class="bento-head ba-head">
-        <span class="bento-label">До и после</span>
-        <h2>Результаты наших работ</h2>
-        <p class="bento-sub">Потяните ползунок, чтобы сравнить мебель до и после химчистки.</p>
-      </div>
-      <div class="ba-grid">{ba_cards}
-      </div>
-      <p class="ba-more"><a class="btn btn-ghost" href="nashi-raboty.html">Все работы с описанием {icon("chevron", 16)}</a></p>{videos}
+{results_gallery(show_videos=show_videos, spaced=True)}
     </div>
   </div>
 </section>
@@ -2911,6 +2914,25 @@ def render_uslugi():
 # =========================================================================
 # 10. СТРАНИЦА «О КОМПАНИИ»
 # =========================================================================
+def about_aleksey_block():
+    return f"""
+<section class="home-bento" aria-labelledby="about-aleksey-heading">
+  <div class="container">
+    <div class="bento-panel two-col" style="align-items:center">
+      <div>
+        <span class="eyebrow">{icon("mappin",15)} О компании</span>
+        <h2 id="about-aleksey-heading" style="margin:12px 0">Алексей — руководитель и старший мастер «Чистка 39»</h2>
+        <p style="display:inline-block;background:#e6f1ff;color:var(--color-primary);border-radius:24px;padding:8px 16px;font-weight:700;margin:0 0 16px">Опыт с 2020 года</p>
+        <p>Я занимаюсь выездной химчисткой мебели с 2020 года. За это время работал с разной мебелью и обивкой: от домашних диванов и кресел до мебели в санаториях, кафе, ресторанах и кинотеатрах.</p>
+        <p style="margin-bottom:0">Прошёл обучение профессиональной химчистке мебели у ведущих специалистов в России. Перед чисткой определяю тип ткани и волокон, оцениваю загрязнения и подбираю моющее средство и способ обработки под конкретную обивку.</p>
+      </div>
+      <img src="{asset("assets/img/aleksey-o-kompanii.webp")}" alt="Алексей, руководитель и старший мастер Чистка 39" width="480" height="600" style="display:block;width:min(100%,340px);height:auto;margin-inline:auto;border-radius:20px">
+    </div>
+  </div>
+</section>
+"""
+
+
 def render_onas():
     path = "o-nas.html"
     breadcrumbs = [("Главная", "index.html"), ("О компании", None)]
@@ -2950,7 +2972,19 @@ def render_onas():
   </div>
 </section>
 """
-    body = breadcrumbs_html(breadcrumbs) + hero + content + home_parts()["order"]
+    h = home_parts()
+    gallery = f"""
+<section class="home-bento">
+  <div class="container">
+    <div class="bento-panel">
+{results_gallery(show_videos=True)}
+    </div>
+  </div>
+</section>
+{BA_SCRIPT}
+"""
+    body = (breadcrumbs_html(breadcrumbs) + hero + about_aleksey_block() + content
+            + gallery + h["reviews"] + h["order"])
     schemas = [breadcrumb_schema(breadcrumbs), local_business_schema()]
     return path, page_shell(
         path,
