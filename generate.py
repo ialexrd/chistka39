@@ -2920,7 +2920,7 @@ def about_aleksey_block():
   <div class="container">
     <div class="bento-panel two-col" style="align-items:center">
       <div>
-        <span class="eyebrow">{icon("mappin",15)} О компании</span>
+        <span class="eyebrow">{icon("mappin",15)} О руководителе</span>
         <h2 id="about-aleksey-heading" style="margin:12px 0">Алексей — руководитель и старший мастер «Чистка 39»</h2>
         <p style="display:inline-block;background:#e6f1ff;color:var(--color-primary);border-radius:24px;padding:8px 16px;font-weight:700;margin:0 0 16px">Опыт с 2020 года</p>
         <p>Я занимаюсь выездной химчисткой мебели с 2020 года. За это время работал с разной мебелью и обивкой: от домашних диванов и кресел до мебели в санаториях, кафе, ресторанах и кинотеатрах.</p>
