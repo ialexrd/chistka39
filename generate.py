@@ -2532,7 +2532,7 @@ document.querySelectorAll('.ba').forEach(function(el){
 });
 </script>"""
 
-def home_parts():
+def home_parts(*, show_videos=False):
     """Блоки главной: используются на главной и на страницах услуг."""
     hero = f"""
 <section class="hero hero-main">
@@ -2664,6 +2664,7 @@ def home_parts():
 """
 
     ba_cards = "".join(ba_card(i, n) for i, n in enumerate(BA_NAMES, 1))
+    videos = home_video_block() if show_videos else ""
 
     benefits = f"""
 <section class="home-bento home-why">
@@ -2686,7 +2687,7 @@ def home_parts():
       </div>
       <div class="ba-grid">{ba_cards}
       </div>
-      <p class="ba-more"><a class="btn btn-ghost" href="nashi-raboty.html">Все работы с описанием {icon("chevron", 16)}</a></p>
+      <p class="ba-more"><a class="btn btn-ghost" href="nashi-raboty.html">Все работы с описанием {icon("chevron", 16)}</a></p>{videos}
     </div>
   </div>
 </section>
@@ -2806,7 +2807,7 @@ document.querySelectorAll('.ba').forEach(function(el){{
 
 def render_index():
     path = "index.html"
-    h = home_parts()
+    h = home_parts(show_videos=True)
     body = h["hero"] + h["wyvodim"] + quiz_block(bento=True) + h["services"] + h["process"] + h["benefits"] + h["districts"] + h["reviews"] + h["order"] + h["faq"]
     schemas = [organization_schema(), website_schema(), local_business_schema()]
     return path, page_shell(
@@ -3236,6 +3237,19 @@ def video_card(v):
         media = f'<div class="work-video-frame"><video controls preload="none" playsinline{poster}><source src="{asset(v["file"])}" type="video/mp4"></video></div>'
     text = f'<p>{esc(v["text"])}</p>' if v.get("text") else ""
     return f'<figure class="work-video">{media}<figcaption><h3>{esc(v["title"])}</h3>{text}</figcaption></figure>'
+
+def home_video_block():
+    titles = ("Оборудование на выезде", "Чистка стёганой поверхности", "Чистка дивана на дому", "Химчистка круглого матраса")
+    clips = [
+        dict(title=title, file=f"assets/video/chistka39-clip-{i}.mp4",
+             poster=f"assets/video/chistka39-clip-{i}.jpg", text="")
+        for i, title in enumerate(titles, 1)
+    ]
+    return f"""
+      <div class="bento-head ba-head">
+        <h2>Как проходит химчистка</h2>
+      </div>
+      <div class="ba-grid">{"".join(video_card(clip) for clip in clips)}</div>"""
 
 def render_raboty():
     path = "nashi-raboty.html"
