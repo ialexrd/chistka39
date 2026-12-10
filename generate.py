@@ -3234,7 +3234,8 @@ def video_card(v):
         media = f'<div class="work-video-frame"><iframe src="{esc(v["embed"])}" title="{esc(v["title"])}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
     else:
         poster = f' poster="{asset(v["poster"])}"' if v.get("poster") else ""
-        media = f'<div class="work-video-frame"><video controls preload="none" playsinline{poster}><source src="{asset(v["file"])}" type="video/mp4"></video></div>'
+        playback = " autoplay muted" if v.get("autoplay") else ""
+        media = f'<div class="work-video-frame"><video controls preload="none" playsinline{playback}{poster}><source src="{asset(v["file"])}" type="video/mp4"></video></div>'
     text = f'<p>{esc(v["text"])}</p>' if v.get("text") else ""
     return f'<figure class="work-video">{media}<figcaption><h3>{esc(v["title"])}</h3>{text}</figcaption></figure>'
 
@@ -3242,7 +3243,7 @@ def home_video_block():
     titles = ("Оборудование на выезде", "Чистка стёганой поверхности", "Чистка дивана на дому", "Химчистка круглого матраса")
     clips = [
         dict(title=title, file=f"assets/video/chistka39-clip-{i}.mp4",
-             poster=f"assets/video/chistka39-clip-{i}.jpg", text="")
+             poster=f"assets/video/chistka39-clip-{i}.jpg", text="", autoplay=True)
         for i, title in enumerate(titles, 1)
     ]
     return f"""
