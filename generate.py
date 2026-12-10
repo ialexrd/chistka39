@@ -2805,10 +2805,48 @@ document.querySelectorAll('.ba').forEach(function(el){{
     return dict(hero=hero_main, wyvodim=wyvodim, services=services_grid, process=process, benefits=benefits,
                 districts=districts, reviews=reviews, rev_cards=rev_cards, order=order, faq=faq, faq_items=faq_items)
 
+def home_team_block():
+    masters = (
+        ("Алексей", "Старший мастер и руководитель", 2020, "aleksey"),
+        ("Арсений", "Мастер химчистки", 2021, "arseniy"),
+        ("Николай", "Мастер химчистки", 2022, "nikolay"),
+        ("Данил", "Мастер химчистки", 2023, "danil"),
+    )
+    cards = []
+    for name, role, year, slug in masters:
+        portrait = asset(f"assets/img/master-{slug}.webp")
+        accent = ' style="box-shadow:inset 0 0 0 2px var(--color-primary)"' if slug == "aleksey" else ""
+        cards.append(f"""
+        <article class="work-video"{accent}>
+          <div class="work-video-frame" style="aspect-ratio:4/5">
+            <img class="ba-img" src="{portrait}" alt="{esc(name)}: {esc(role.lower())}" width="480" height="600" loading="lazy">
+          </div>
+          <div style="padding:12px 10px 0">
+            <h3 style="margin:0 0 4px">{esc(name)}</h3>
+            <p class="muted" style="margin:0">{esc(role)}</p>
+            <p style="margin:10px 0 0;color:var(--color-primary);font-weight:700">Опыт с {year} года</p>
+          </div>
+        </article>""")
+    return f"""
+<section class="home-bento" id="mastera" aria-labelledby="team-heading">
+  <div class="container">
+    <div class="bento-panel">
+      <div class="bento-head">
+        <span class="bento-label">Команда</span>
+        <h2 id="team-heading">Наши мастера</h2>
+      </div>
+      <div class="ba-grid">{"".join(cards)}
+      </div>
+      <p class="ba-more"><a class="btn btn-primary" href="#zayavka" data-popup-order>Вызвать мастера</a></p>
+    </div>
+  </div>
+</section>
+"""
+
 def render_index():
     path = "index.html"
     h = home_parts(show_videos=True)
-    body = h["hero"] + h["wyvodim"] + quiz_block(bento=True) + h["services"] + h["process"] + h["benefits"] + h["districts"] + h["reviews"] + h["order"] + h["faq"]
+    body = h["hero"] + h["wyvodim"] + quiz_block(bento=True) + h["services"] + h["process"] + h["benefits"] + home_team_block() + h["districts"] + h["reviews"] + h["order"] + h["faq"]
     schemas = [organization_schema(), website_schema(), local_business_schema()]
     return path, page_shell(
         path,
