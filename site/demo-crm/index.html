@@ -227,6 +227,8 @@
     margin-bottom:20px; display:flex; align-items:center; gap:9px; border:1px solid color-mix(in srgb, var(--status-pending-fg) 25%, transparent);
   }
   .demo-banner svg{width:18px; height:18px;}
+  .demo-banner .telegram-link{display:inline-flex; align-items:center; justify-content:center; margin-left:6px; padding:7px 13px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; white-space:nowrap;}
+  .demo-banner .telegram-link:hover{filter:brightness(.9);}
   .row-title svg, .row-sub svg, td svg, .hint svg{width:12px; height:12px; vertical-align:-1px; opacity:.7;}
 
   /* ---------- KPI ---------- */
@@ -1132,15 +1134,6 @@ function initApp(){
   startDataSubscriptions();
   render();
 }
-function resetDemoData(){
-  if(!confirm('Заменить данные этой демоверсии новыми примерами? Ваши изменения в этом браузере будут удалены.')) return;
-  for(const key of Object.keys(local)) local[key] = [];
-  for(const key of Object.keys(localPhotos)) delete localPhotos[key];
-  seedDemoData();
-  saveLocalData();
-  for(const key of Object.keys(local)) notifyLocal(key);
-  render();
-}
 
 function seedDemoData(){
   const y0 = new Date().getFullYear(), m0 = new Date().getMonth();
@@ -1326,7 +1319,7 @@ function render(){
     <div class="shell">
       ${renderNavbar()}
       <div class="page">
-        ${DEMO ? `<div class="demo-banner">${ICONS.info}<span>Демо CRM: вымышленные данные хранятся только в этом браузере. <button type="button" class="btn btn-sm" onclick="resetDemoData()">Обновить демоданные</button></span></div>` : ''}
+        ${DEMO ? `<div class="demo-banner">${ICONS.info}<span>Вы можете пользоваться этой демоверсией: добавлять, изменять и удалять данные. Они хранятся только в вашем браузере. Хотите такое веб-приложение для своего бизнеса? Напишите мне в Telegram <a class="telegram-link" href="https://t.me/ialexrd" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @ialexrd">@ialexrd</a></span></div>` : ''}
         ${isFullyLoaded() ? renderView() : renderLoading()}
       </div>
     </div>
