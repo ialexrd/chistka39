@@ -468,7 +468,7 @@
       '<p>Сайт использует файлы cookie и Яндекс Метрику, чтобы работать лучше. ' +
       'Подробнее — в <a href="politika-konfidencialnosti#cookies">политике конфиденциальности</a>.</p>' +
       '<div class="cookie-actions"><button type="button" class="btn btn-primary btn-sm" data-cookie="all">Хорошо</button>' +
-      '<button type="button" class="btn btn-ghost btn-sm" data-cookie="necessary">Отказаться от аналитики</button></div>';
+      '<button type="button" class="btn btn-ghost btn-sm" data-cookie="necessary">Только необходимое</button></div>';
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-cookie]');
       if (!b) return;
