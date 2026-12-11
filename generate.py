@@ -3251,9 +3251,23 @@ def info_cards(items):
     cols = " info-grid-2" if len(cards) % 3 and len(cards) % 2 == 0 else ""
     return f'<div class="bento-grid info-grid{cols}">{"".join(cards)}</div>'
 
-def simple_page(path, title, description, hero_dict, sections, breadcrumbs, schemas=None, with_order=True):
+def compact_page_hero(hero, breadcrumbs):
+    return breadcrumbs_html(breadcrumbs) + f"""
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">{icon("shield",15)} {esc(breadcrumbs[-1][0])}</span>
+    <h1>{esc(hero["h1"])}</h1>
+    <p class="hero-lead">{esc(hero["lead"])}</p>
+    {hero_cta().strip()}
+  </div>
+</section>
+"""
+
+
+def simple_page(path, title, description, hero_dict, sections, breadcrumbs, schemas=None, with_order=True, *, compact_hero=False):
     h = home_parts()
-    body = service_hero(hero_dict, breadcrumbs) + "".join(sections)
+    hero = compact_page_hero(hero_dict, breadcrumbs) if compact_hero else service_hero(hero_dict, breadcrumbs)
+    body = hero + "".join(sections)
     if with_order:
         body += h["order"]
     return path, page_shell(path, title, description, body, [breadcrumb_schema(breadcrumbs)] + (schemas or []))
@@ -3358,7 +3372,7 @@ def render_raboty():
         [bento_panel("До и после", "Результаты химчистки", grid, sub="Потяните ползунок на фото, чтобы сравнить мебель до и после чистки."),
          bento_panel("Видео", "Видео с выездов", videos, sub=vsub, sec_id="video"),
          bento_panel("Ваша мебель", "Хотите такой же результат?", more)],
-        bc, [schema])
+        bc, [schema], compact_hero=True)
 
 def render_otzyvy():
     path = "otzyvy.html"
@@ -3375,7 +3389,7 @@ def render_otzyvy():
         "Отзывы клиентов о выездной химчистке диванов, матрасов и мебели в Калининграде и области.",
         dict(slug="otzyvy", h1="Отзывы клиентов", lead="Что говорят о нашей работе клиенты из Калининграда и области."),
         [bento_panel("Отзывы", "Что говорят наши клиенты", grid, cls="home-reviews"),
-         bento_panel("Ваш отзыв", "Уже чистили у нас мебель?", leave)], bc)
+         bento_panel("Ваш отзыв", "Уже чистили у нас мебель?", leave)], bc, compact_hero=True)
 
 def render_akcii():
     path = "akcii.html"
