@@ -557,6 +557,15 @@ body.page-home{ background: #fff linear-gradient(#eef1f5, #eef1f5) no-repeat top
 .ba-tag-do{ left: 10px; } .ba-tag-posle{ right: 10px; }
 .ba-range{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
 .ba-range::-webkit-slider-thumb{ -webkit-appearance: none; width: 44px; height: 400px; }
+.hero-sofa-comparison{ display: none; }
+@media (max-width: 760px){
+  .hero-sofa-comparison{ display: block; position: absolute; z-index: 3; inset: 12px 12px auto; }
+  .hero-sofa-comparison .ba-card{ padding: 3px; background: rgba(255,255,255,.92); }
+  .hero-sofa-comparison .ba{ max-height: 238px; }
+  .hero-sofa-comparison .ba-tag{ top: auto; bottom: 10px; }
+  .hero-sofa-comparison .ba-knob{ top: 67%; }
+}
+
 @media (min-width: 1600px){ .why-grid, .ba-grid{ zoom: 1.1; } }
 @media (min-width: 1800px){ .why-grid, .ba-grid{ zoom: 1.2; } }
 @media (max-width: 1100px){ .ba-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }

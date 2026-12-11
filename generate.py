@@ -2107,11 +2107,13 @@ def service_hero(s, crumbs=None):
         base = f"assets/img/foto-himchistka-{HERO_PHOTO[slug]}"
     else:
         base = "assets/img/vyezdnaya-himchistka-mebeli-kaliningrad"
+    comparison = f'<div class="hero-sofa-comparison">{ba_card(5, "Диван", caption="")}</div>' if slug == "divana" else ""
     return f"""
 <section class="hero hero-main hero-service">
   <div class="container">
     <div class="hero-banner">
       {hero_picture(base, s["h1"], HERO_POSITION.get(slug))}
+      {comparison}
       <div class="hero-banner-body">
         {hero_crumbs(crumbs)}
         <span class="eyebrow">{icon("mappin", 15)} {esc(s.get("eyebrow") or SITE["city"] + " и область")}</span>
