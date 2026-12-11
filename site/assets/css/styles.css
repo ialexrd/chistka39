@@ -835,7 +835,19 @@ body.page-inner{ background: #eef1f5; }
 .cookie-actions{ display: flex; flex-wrap: wrap; gap: 8px; }
 .cookie-actions .btn{ flex: 1 1 auto; }
 @media (max-width: 760px){
-  .cookie-banner{ bottom: 84px; left: 12px; right: 12px; width: auto; max-width: none; padding: 14px 16px; }
+  .cookie-banner{
+    top: calc(88px + env(safe-area-inset-top, 0px)); bottom: auto;
+    left: 12px; right: 12px; width: auto; max-width: none; padding: 10px 12px;
+    background: rgba(255,255,255,.9);
+    -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+    font-size: 13px; line-height: 1.4;
+  }
+  .cookie-banner p{ margin-bottom: 8px; }
+  .cookie-actions{ flex-wrap: nowrap; gap: 6px; justify-content: flex-start; }
+  .cookie-actions .btn{
+    flex: 0 1 auto; min-width: 0; min-height: 34px;
+    padding: 6px 10px; font-size: 12px; line-height: 1.2;
+  }
 }
 
 /* --- Шапка: стрелка у «Услуги» и второй ряд с основными услугами --- */
