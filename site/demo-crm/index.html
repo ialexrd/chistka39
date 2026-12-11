@@ -1132,6 +1132,15 @@ function initApp(){
   startDataSubscriptions();
   render();
 }
+function resetDemoData(){
+  if(!confirm('Заменить данные этой демоверсии новыми примерами? Ваши изменения в этом браузере будут удалены.')) return;
+  for(const key of Object.keys(local)) local[key] = [];
+  for(const key of Object.keys(localPhotos)) delete localPhotos[key];
+  seedDemoData();
+  saveLocalData();
+  for(const key of Object.keys(local)) notifyLocal(key);
+  render();
+}
 
 function seedDemoData(){
   const y0 = new Date().getFullYear(), m0 = new Date().getMonth();
@@ -1226,6 +1235,30 @@ function seedDemoData(){
   addOrder({clientId:c6, date:dm(-2,12), time:'14:00', amount:2900, cleaners:[k2], status:'cancelled', notes:'Клиент перенёс'});
   addOrder({clientId:c8, date:dm(-1,23), time:'13:00', amount:3400, cleaners:[k4], status:'cancelled', notes:'Отмена из-за погоды'});
 
+  // Three linked demo months: order revenue, 40% salaries and operating costs
+  // reconcile to the profit shown in both dashboard and finances.
+  const demoMonths = [
+    {year:2026, month:11, gross:360000, profit:180000},
+    {year:2027, month:0, gross:364000, profit:181000},
+    {year:2027, month:1, gross:356000, profit:178000},
+  ];
+  for(const target of demoMonths){
+    const [from, to] = monthBounds(target.year, target.month);
+    const existing = orders.filter(o=>o.status==='completed' && o.paid && !o.isRange && o.date>=from && o.date<=to)
+      .reduce((sum,o)=>sum+Number(o.amount||0),0);
+    const remaining = target.gross - existing;
+    if(remaining <= 0) continue;
+    const count = 24, base = Math.floor(remaining / count / 100) * 100;
+    for(let i=0; i<count; i++){
+      const amount = i===count-1 ? remaining-base*(count-1) : base;
+      const date = `${target.year}-${String(target.month+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`;
+      const clientId = [c2,c5,c7,c9,c10,c1][i%6];
+      const cleaners = [[k1],[k2,k3],[k4],[k5]][i%4];
+      addOrder({clientId,date,time:['09:00','11:00','14:00','18:00'][i%4],amount,cleaners,
+        status:'completed',paid:true,service:'Поддерживающая уборка',serviceId:'support'});
+    }
+  }
+
   local.orders = orders;
 
   /* ---- expenses, sized off each month's completed income for a healthy ~48-52% margin ---- */
@@ -1239,6 +1272,7 @@ function seedDemoData(){
     return orders.filter(o=>o.status==='completed' && o.date>=f && o.date<=t).reduce((s,o)=>s+o.amount,0);
   }
   for(let mo=-8; mo<=0; mo++){
+    if(y0===2026 && m0===11 && mo===0) continue;
     const inc = incomeForMonth(mo);
     if(inc<=0) continue;
     // Small variable costs scale with any completed work, however little.
@@ -1251,6 +1285,30 @@ function seedDemoData(){
       if(mo%3===0) addExpense(dm(mo,24), 'Инвентарь и техника', inc*0.045, 'Пылесосы, парогенератор, расходники');
       addExpense(dm(mo,27), 'Аренда/офис', 11000, 'Хранение инвентаря, склад');
     }
+  }
+  // Seed the same daily salary lines that the finance screen normally creates.
+  for(const o of orders.filter(o=>o.status==='completed' && !o.isRange)){
+    for(const cleanerId of o.cleanerIds||[]){
+      const cleaner = local.cleaners.find(k=>k.id===cleanerId);
+      expenses.push({id:salaryOrderDocId(o.id,cleanerId),date:o.date,
+        category:'Зарплата клинерам',amount:Math.round(o.amount*SALARY_RATE/o.cleanerIds.length),
+        description:`${cleaner.name} · ${o.clientName}${o.service?' · '+o.service:''}`,
+        cleanerId,orderId:o.id,auto:true});
+    }
+  }
+  for(const target of demoMonths){
+    const [from,to] = monthBounds(target.year,target.month);
+    const income = orders.filter(o=>o.status==='completed' && o.paid && !o.isRange && o.date>=from && o.date<=to)
+      .reduce((sum,o)=>sum+Number(o.amount||0),0);
+    if(income!==target.gross) continue;
+    const booked = expenses.filter(e=>e.date>=from && e.date<=to).reduce((sum,e)=>sum+e.amount,0);
+    const overhead = income-target.profit-booked;
+    const shares = [Math.round(overhead*0.4),Math.round(overhead*0.3),Math.round(overhead*0.2)];
+    shares.push(overhead-shares.reduce((a,b)=>a+b,0));
+    ['Реклама','Химия и расходники','Транспорт','Аренда/офис'].forEach((category,i)=>{
+      expenses.push({id:uid('e'),date:`${target.year}-${String(target.month+1).padStart(2,'0')}-${String([5,7,9,10][i]).padStart(2,'0')}`,
+        category,amount:shares[i],description:'Демонстрационные расходы'});
+    });
   }
   local.expenses = expenses.sort((a,b)=> b.date.localeCompare(a.date));
 }
@@ -1268,7 +1326,7 @@ function render(){
     <div class="shell">
       ${renderNavbar()}
       <div class="page">
-        ${DEMO ? `<div class="demo-banner">${ICONS.info}<span>Демоверсия: примерные данные встроены в страницу. Ваши изменения сохраняются только в этом браузере.</span></div>` : ''}
+        ${DEMO ? `<div class="demo-banner">${ICONS.info}<span>Демо CRM: вымышленные данные хранятся только в этом браузере. <button type="button" class="btn btn-sm" onclick="resetDemoData()">Обновить демоданные</button></span></div>` : ''}
         ${isFullyLoaded() ? renderView() : renderLoading()}
       </div>
     </div>
