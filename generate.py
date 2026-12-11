@@ -2137,7 +2137,7 @@ def service_prices(s):
         for name, img, price, desc in s["types"]:
             q = '<span class="type-card-question" aria-hidden="true">?</span>' if price == "цена по фото" else ""
             sofa_card = s["slug"] == "divana"
-            action = "Рассчитать стоимость" if sofa_card else "Заказать"
+            action = "Заказать чистку" if sofa_card else "Заказать"
             popup = " data-popup-order" if sofa_card else ""
             cards.append(f"""<div class="pc-card pc-card-photo">
   <div class="pc-media"><img src="{asset("assets/img/" + img)}" alt="{esc(name)} — химчистка в Калининграде" width="800" height="600" loading="lazy">{q}</div>
