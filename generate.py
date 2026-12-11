@@ -224,7 +224,7 @@ svc(
     slug="divana", icon="sofa", nav="Химчистка дивана", acc="химчистку дивана", h1="Химчистка дивана на дому в Калининграде",
     title="Химчистка дивана на дому в Калининграде — цена от 2000 ₽ | выезд в день заявки",
     description="Выездная химчистка дивана в Калининграде: удаляем пятна, запахи и пылевых клещей прямо у вас дома. Диван сохнет 12–24 часа. Выезд мастера в день обращения, гарантия результата.",
-    lead="Профессиональная чистка тканевой и кожаной обивки диванов без вывоза из квартиры — сохраняем форму, цвет и структуру ткани.",
+    lead="Оплата только после результата. Гарантийный выезд, если после чистки обнаружатся недочёты. Большой опыт работы с 2018 года.",
     price_from="2000",
     hero_img="hero-divan.webp",
     types=[
@@ -2121,9 +2121,9 @@ def service_hero(s, crumbs=None):
         <p class="hero-lead">{esc(s["lead"])}</p>
         {hero_cta()}
         <div class="hero-trust">
-          <div class="trust-item"><span class="dot">{gicon("shield", 28)}</span>Гарантия на работы</div>
+{"" if slug == "divana" else f'          <div class="trust-item"><span class="dot">{gicon("shield", 28)}</span>Гарантия на работы</div>'}
           <div class="trust-item"><span class="dot">{gicon("leaf", 28)}</span>Гипоаллергенная химия</div>
-          <div class="trust-item"><span class="dot">{gicon("clock", 28)}</span>{esc(SITE["work_hours_short"])}</div>
+{"" if slug == "divana" else f'          <div class="trust-item"><span class="dot">{gicon("clock", 28)}</span>{esc(SITE["work_hours_short"])}</div>'}
         </div>
       </div>
     </div>
