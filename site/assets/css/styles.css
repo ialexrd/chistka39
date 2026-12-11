@@ -345,6 +345,7 @@ button{ font-family: inherit; cursor: pointer; }
 .quiz-section{ background: linear-gradient(135deg, var(--color-primary-light), #effaf8); }
 .quiz-grid{ display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: start; }
 .quiz-bullets{ grid-template-columns: 1fr; margin: 18px 0; }
+@media (max-width: 760px){ .quiz-bullets{ display: none; } }
 .quiz-gift{ display: flex; gap: 10px; align-items: center; background: #fff; border: 1px dashed var(--color-accent); border-radius: var(--radius-md); padding: 14px 16px; font-size: 14.5px; }
 .quiz-gift svg{ color: var(--color-accent); flex-shrink: 0; }
 .quiz{ padding: 28px; min-height: 380px; }

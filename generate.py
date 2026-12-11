@@ -2465,12 +2465,15 @@ def render_service_page(s):
             .replace("— химчистка в Калининграде", f"— химчистка {s['nav'].split(' ', 2)[2]}")
             .replace('id="uslugi"', 'id="ceny"'))
         services_html = ""
+    quiz = "" if s["slug"] in B2B_SLUGS else quiz_block(s["slug"], bento=True)
+    quiz_first = s["slug"] == "divana"
     body = (
         service_hero(s, breadcrumbs)
+        + (quiz if quiz_first else "")
         + quick_answer_block(s)
         + (b2b_docs_block() if s["slug"] in B2B_SLUGS else "")
         + prices_html
-        + ("" if s["slug"] in B2B_SLUGS else quiz_block(s["slug"], bento=True))
+        + ("" if quiz_first else quiz)
         + h["wyvodim"] + services_html + h["process"] + h["benefits"] + h["districts"] + h["reviews"]
         + h["order"] + intro_panel + faq_new + articles_panel(s["slug"])
     )
@@ -2849,7 +2852,7 @@ def home_team_block():
 def render_index():
     path = "index.html"
     h = home_parts(show_videos=True)
-    body = h["hero"] + h["wyvodim"] + quiz_block(bento=True) + h["services"] + h["process"] + h["benefits"] + home_team_block() + h["districts"] + h["reviews"] + h["order"] + h["faq"]
+    body = h["hero"] + quiz_block(bento=True) + h["wyvodim"] + h["services"] + h["process"] + h["benefits"] + home_team_block() + h["districts"] + h["reviews"] + h["order"] + h["faq"]
     schemas = [organization_schema(), website_schema(), local_business_schema()]
     return path, page_shell(
         path,
