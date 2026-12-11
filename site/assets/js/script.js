@@ -353,20 +353,29 @@
 
   // Форматирование телефона по мере ввода: +7 (___) ___-__-__
   function bindTel(scope) {
-  scope.querySelectorAll('input[type="tel"]:not([data-tel-bound])').forEach(function (input) {
-    input.setAttribute('data-tel-bound', '');
-    input.addEventListener('input', function () {
-      input.setCustomValidity('');
-      var digits = input.value.replace(/\D/g, '').replace(/^7/, '').replace(/^8/, '');
-      digits = digits.substring(0, 10);
-      var out = '+7';
-      if (digits.length > 0) out += ' (' + digits.substring(0, 3);
-      if (digits.length >= 3) out += ') ' + digits.substring(3, 6);
-      if (digits.length >= 6) out += '-' + digits.substring(6, 8);
-      if (digits.length >= 8) out += '-' + digits.substring(8, 10);
-      input.value = out;
+    scope.querySelectorAll('input[type="tel"]:not([data-tel-bound])').forEach(function (input) {
+      input.setAttribute('data-tel-bound', '');
+      input.addEventListener('input', function () {
+        input.setCustomValidity('');
+        var value = input.value.trim();
+        var digits = value.replace(/\D/g, '');
+        if (/^\+7/.test(value) || /^[78]\d{10}$/.test(digits)) digits = digits.slice(1);
+        digits = digits.slice(0, 10);
+        if (!digits) {
+          input.value = '';
+          return;
+        }
+        if (/^[78]$/.test(value)) {
+          input.value = '+7';
+          return;
+        }
+        var out = '+7 (' + digits.slice(0, 3);
+        if (digits.length > 3) out += ') ' + digits.slice(3, 6);
+        if (digits.length > 6) out += '-' + digits.slice(6, 8);
+        if (digits.length > 8) out += '-' + digits.slice(8, 10);
+        input.value = out;
+      });
     });
-  });
   }
   bindTel(document);
 
