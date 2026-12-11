@@ -1,0 +1,2934 @@
+<title>demo crm</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300838f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-size='38' font-weight='bold' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --page-bg: #e9f2f3;
+    --shell-bg: #f7fbfb;
+    --bg: #eef5f6;
+    --surface: #ffffff;
+    --surface-2: #eef7f7;
+    --surface-3: #e2eff0;
+    --border: #dcebec;
+    --border-soft: #e8f3f3;
+    --text: #0d1e26;
+    --text-2: #5c7278;
+    --text-3: #8ba0a5;
+    --accent: #00838f;
+    --accent-strong: #00636d;
+    --accent-soft: #e0f5f6;
+    --accent-contrast: #ffffff;
+    --accent-2: #00c3cd;
+    --hero-grad-a: #00e2e7;
+    --hero-grad-b: #007f86;
+    --nav-active-bg: #034091;
+    --nav-active-fg: #ffffff;
+    --status-good-bg: #e2f6e9;
+    --status-good-fg: #148a4d;
+    --status-pending-bg: #fdecd2;
+    --status-pending-fg: #a15e12;
+    --status-bad-bg: #fde3e2;
+    --status-bad-fg: #c22a2f;
+    --chart-income: #009aa2;
+    --chart-expense: #c97a0f;
+    --shadow-1: 0 1px 2px rgba(4,45,51,.07), 0 1px 1px rgba(4,45,51,.05);
+    --shadow-2: 0 20px 44px rgba(4,45,51,.16), 0 3px 10px rgba(4,45,51,.08);
+    --radius-s: 10px;
+    --radius-m: 16px;
+    --radius-l: 22px;
+    --radius-pill: 999px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --page-bg: #07161a;
+      --shell-bg: #0d2024;
+      --bg: #0a1a1e;
+      --surface: #132a2f;
+      --surface-2: #183338;
+      --surface-3: #1e3d43;
+      --border: #24474d;
+      --border-soft: #1c383d;
+      --text: #e9f6f7;
+      --text-2: #a1bdc1;
+      --text-3: #6c8b8f;
+      --accent: #0ea0a8;
+      --accent-strong: #3fc2ca;
+      --accent-soft: #12363b;
+      --accent-contrast: #04181a;
+      --accent-2: #22cbd3;
+      --hero-grad-a: #17b9c2;
+      --hero-grad-b: #0a5a60;
+      --nav-active-bg: #0ea0a8;
+      --nav-active-fg: #04181a;
+      --status-good-bg: #123a26;
+      --status-good-fg: #71dc9f;
+      --status-pending-bg: #3c2c12;
+      --status-pending-fg: #f0b761;
+      --status-bad-bg: #3a1719;
+      --status-bad-fg: #f3928d;
+      --chart-income: #0ea0a8;
+      --chart-expense: #c98500;
+      --shadow-1: 0 1px 2px rgba(0,0,0,.35);
+      --shadow-2: 0 22px 48px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --page-bg: #07161a;
+    --shell-bg: #0d2024;
+    --bg: #0a1a1e;
+    --surface: #132a2f;
+    --surface-2: #183338;
+    --surface-3: #1e3d43;
+    --border: #24474d;
+    --border-soft: #1c383d;
+    --text: #e9f6f7;
+    --text-2: #a1bdc1;
+    --text-3: #6c8b8f;
+    --accent: #0ea0a8;
+    --accent-strong: #3fc2ca;
+    --accent-soft: #12363b;
+    --accent-contrast: #04181a;
+    --accent-2: #22cbd3;
+    --hero-grad-a: #17b9c2;
+    --hero-grad-b: #0a5a60;
+    --nav-active-bg: #0ea0a8;
+    --nav-active-fg: #04181a;
+    --status-good-bg: #123a26;
+    --status-good-fg: #71dc9f;
+    --status-pending-bg: #3c2c12;
+    --status-pending-fg: #f0b761;
+    --status-bad-bg: #3a1719;
+    --status-bad-fg: #f3928d;
+    --chart-income: #0ea0a8;
+    --chart-expense: #c98500;
+    --shadow-1: 0 1px 2px rgba(0,0,0,.35);
+    --shadow-2: 0 22px 48px rgba(0,0,0,.55);
+  }
+
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  svg{width:16px; height:16px; flex:0 0 auto; display:inline-block; vertical-align:-3px;}
+  body{
+    background:var(--page-bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size:14px;
+    line-height:1.5;
+  }
+  h1,h2,h3,h4{font-family:'Manrope', ui-sans-serif, system-ui, sans-serif; margin:0; text-wrap:balance;}
+  .num, input[type="number"], .money, time, .date-cell-num{font-family:'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums;}
+  button, input, select, textarea{font-family:inherit; font-size:inherit; color:inherit;}
+  button{cursor:pointer;}
+  a{color:var(--accent);}
+  ::selection{background:var(--accent-soft);}
+
+  #app{min-height:100vh; padding:22px; display:flex; justify-content:center;}
+
+  /* ---------- Shell (outer framed card, like a product mockup) ---------- */
+  .shell{
+    width:100%; max-width:1440px;
+    background:var(--shell-bg);
+    border-radius:32px;
+    box-shadow:var(--shadow-2);
+    padding:14px 22px 26px;
+  }
+
+  /* ---------- Navbar (top pill bar) ---------- */
+  .navbar{
+    display:flex; align-items:center; gap:18px;
+    background:var(--surface); border-radius:var(--radius-pill);
+    padding:9px 10px 9px 16px; box-shadow:var(--shadow-1);
+    margin-bottom:22px;
+  }
+  .brand{display:flex; align-items:center; gap:9px; flex:0 0 auto;}
+  .brand-mark{
+    width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center;
+    flex:0 0 auto;
+  }
+  .brand-mark img{width:100%; height:100%; object-fit:contain; display:block;}
+  .demo-mark{border-radius:11px; background:var(--accent); color:#fff; font-family:Manrope,sans-serif; font-size:21px; font-weight:800;}
+  .brand-name{font-family:'Manrope'; font-weight:800; font-size:16px; letter-spacing:-0.01em;}
+  .nav-links{display:flex; align-items:center; gap:3px; flex:1; margin:0 6px;}
+  .nav-item{
+    display:flex; align-items:center; gap:8px;
+    padding:9px 16px; border-radius:var(--radius-pill);
+    color:var(--text-2); background:transparent; border:none;
+    font-weight:700; font-size:13.5px; text-align:left; white-space:nowrap;
+  }
+  .nav-item svg{width:15px; height:15px; flex:0 0 auto; opacity:.8;}
+  .nav-item:hover{background:var(--surface-2); color:var(--text);}
+  .nav-item.active{background:var(--nav-active-bg); color:var(--nav-active-fg);}
+  .nav-item.active svg{opacity:1;}
+  .nav-item:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+  .navbar-side{display:flex; align-items:center; gap:8px; flex:0 0 auto;}
+  .icon-btn{
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--border);
+    background:var(--surface); color:var(--text-2); display:flex; align-items:center; justify-content:center;
+    position:relative; flex:0 0 auto;
+  }
+  .icon-btn:hover{background:var(--surface-2); color:var(--text);}
+  .icon-btn .dot{position:absolute; top:7px; right:8px; width:6px; height:6px; border-radius:50%; background:var(--status-bad-fg); border:1.5px solid var(--surface);}
+
+  /* ---------- Mobile bottom nav ---------- */
+  .mobile-nav{display:none;}
+
+  /* ---------- Main ---------- */
+  .page{padding:2px 10px 16px;}
+  .topbar{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap;}
+  .topbar h1{font-size:22px; font-weight:800; letter-spacing:-0.01em;}
+  .topbar .sub{color:var(--text-2); font-size:13px; margin-top:3px;}
+  .topbar-actions{display:flex; gap:8px; flex-wrap:wrap;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:9px 16px; border-radius:var(--radius-pill); border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-weight:700; font-size:13px;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--surface-2);}
+  .btn svg{
+    width:16px; height:16px; padding:4px; margin:-4px 0; box-sizing:content-box;
+    border-radius:50%; background:var(--surface-3);
+  }
+  .btn-primary{background:var(--accent); border-color:var(--accent); color:var(--accent-contrast);}
+  .btn-primary:hover{background:var(--accent-strong); border-color:var(--accent-strong);}
+  .btn-primary svg{background:rgba(255,255,255,.24);}
+  .btn-accent-outline{border-color:var(--accent); color:var(--accent); background:var(--surface);}
+  .btn-accent-outline svg{background:var(--accent-soft); color:var(--accent);}
+  .btn-danger{color:var(--status-bad-fg); border-color:var(--status-bad-bg);}
+  .btn-danger:hover{background:var(--status-bad-bg);}
+  .btn-danger svg{background:var(--status-bad-bg);}
+  .btn-ghost{border-color:transparent; background:transparent;}
+  .btn-ghost:hover{background:var(--surface-2);}
+  .btn-sm{padding:6px 11px; font-size:12.5px;}
+  .btn-sm svg, .btn-ghost svg{background:none; padding:0; margin:0;}
+  .btn[disabled]{opacity:.5; cursor:not-allowed;}
+  .pill-static{
+    display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:var(--radius-pill);
+    background:var(--surface); border:1px solid var(--border); font-weight:700; font-size:13px; color:var(--text);
+  }
+  .custom-range{display:inline-flex; align-items:center; gap:6px;}
+  .custom-range .btn{padding:9px 10px; font-weight:600;}
+  .custom-range-dash{color:var(--text-3); font-weight:600;}
+
+  .demo-banner{
+    background:var(--status-pending-bg); color:var(--status-pending-fg);
+    border-radius:var(--radius-m); padding:11px 16px; font-size:12.5px; font-weight:500;
+    margin-bottom:20px; display:flex; align-items:center; gap:9px; border:1px solid color-mix(in srgb, var(--status-pending-fg) 25%, transparent);
+  }
+  .demo-banner svg{width:18px; height:18px;}
+  .row-title svg, .row-sub svg, td svg, .hint svg{width:12px; height:12px; vertical-align:-1px; opacity:.7;}
+
+  /* ---------- KPI ---------- */
+  .kpi-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:14px; margin-bottom:22px;}
+  .kpi-tile{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius-l);
+    padding:18px 19px; box-shadow:var(--shadow-1);
+  }
+  .kpi-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+  .kpi-icon{
+    width:34px; height:34px; border-radius:50%; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--accent-soft); color:var(--accent);
+  }
+  .kpi-icon svg{width:16px; height:16px;}
+  .kpi-icon.dark{background:var(--nav-active-bg); color:var(--nav-active-fg);}
+  .kpi-icon.blue{background:var(--accent); color:#fff;}
+  .kpi-icon.on-accent{background:rgba(255,255,255,.24); color:#fff;}
+  .kpi-label{font-size:12.5px; color:var(--text-2); font-weight:700;}
+  .kpi-row{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; margin-top:10px;}
+  .kpi-value{font-family:'IBM Plex Mono'; font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-0.01em;}
+  .kpi-value.pos{color:var(--status-good-fg);}
+  .kpi-value.neg{color:var(--status-bad-fg);}
+  .kpi-note{font-size:12px; color:var(--text-3); margin-top:8px;}
+  .change-pill{
+    display:inline-flex; align-items:center; gap:3px; padding:2px 8px; border-radius:var(--radius-pill);
+    font-size:11px; font-weight:700; white-space:nowrap;
+  }
+  .change-pill.up{background:var(--status-good-bg); color:var(--status-good-fg);}
+  .change-pill.down{background:var(--status-bad-bg); color:var(--status-bad-fg);}
+  .change-pill.flat{background:var(--surface-3); color:var(--text-2);}
+
+  .kpi-tile.hero{
+    background:linear-gradient(135deg, var(--hero-grad-a), var(--hero-grad-b));
+    border:none; color:#fff;
+  }
+  .kpi-tile.hero .kpi-label{color:rgba(255,255,255,.8);}
+  .kpi-tile.hero .kpi-value{color:#fff;}
+  .kpi-tile.hero .kpi-note{color:rgba(255,255,255,.72);}
+  .kpi-tile.hero .change-pill{background:rgba(255,255,255,.24); color:#fff;}
+
+  .panel{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius-l);
+    padding:20px 22px; box-shadow:var(--shadow-1); margin-bottom:20px;
+    min-width:0;
+  }
+  .panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:10px; flex-wrap:wrap;}
+  .panel-head h2{font-size:15.5px; font-weight:700;}
+  .panel-head .sub{font-size:12px; color:var(--text-3); margin-top:2px;}
+
+  .two-col{display:grid; grid-template-columns:1.3fr 1fr; gap:20px; align-items:start;}
+  @media (max-width:980px){ .two-col{grid-template-columns:1fr;} }
+
+  .two-col-even{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start;}
+  @media (max-width:980px){ .two-col-even{grid-template-columns:1fr;} }
+
+  /* ---------- Lists / rows ---------- */
+  .row-list{display:flex; flex-direction:column;}
+  .row-list-scroll{max-height:520px; overflow-y:auto; padding-right:4px;}
+  .row-item{
+    display:flex; align-items:center; gap:12px; padding:11px 4px;
+    border-top:1px solid var(--border-soft);
+  }
+  .row-item:first-child{border-top:none;}
+  .row-avatar{
+    width:34px; height:34px; border-radius:9px; flex:0 0 auto;
+    background:var(--surface-3); color:var(--text-2);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;
+  }
+  .row-main{min-width:0; flex:1;}
+  .row-title{font-weight:600; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .row-sub{font-size:12px; color:var(--text-3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .row-end{flex:0 0 auto; text-align:right;}
+  .empty-note{color:var(--text-3); font-size:13px; padding:18px 4px; text-align:center;}
+
+  /* ---------- Schedule order card ---------- */
+  .sched-order-container{container-type:inline-size;}
+  .sched-card-list{display:flex; flex-direction:column;}
+  .sched-card{display:flex; align-items:flex-start; gap:10px; padding:13px 4px; border-top:1px solid var(--border-soft);}
+  .sched-card:first-child{border-top:none;}
+  .sched-card-main{min-width:0; flex:1;}
+  .sched-card-title{font-weight:800; font-size:15px; letter-spacing:-0.01em;}
+  .sched-card-datetime{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;}
+  .sched-card-when{color:var(--status-pending-fg); font-weight:700; font-size:12.5px;}
+  .sched-card-service{display:flex; align-items:center; gap:5px; font-size:11.5px; color:var(--text-3); font-weight:600; margin-top:5px;}
+  .sched-card-row2{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:6px;}
+  .sched-card-who{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; min-width:0;}
+  .sched-card-name{font-weight:700; font-size:13.5px;}
+  .sched-card-phone{color:var(--text-3); font-size:12.5px; text-decoration:none;}
+  .sched-card-phone:hover{text-decoration:underline;}
+  .sched-card-amount{font-family:'IBM Plex Mono'; font-weight:700; font-size:14px; white-space:nowrap; flex:0 0 auto;}
+  .sched-card-notes{margin-top:6px; font-size:12.5px; color:var(--text-3); line-height:1.4;}
+  .sched-card.is-cancelled .sched-card-main{text-decoration:line-through; text-decoration-color:var(--status-bad-fg); text-decoration-thickness:1.5px;}
+  .sched-table tr.is-cancelled td:not(:last-child){text-decoration:line-through; text-decoration-color:var(--status-bad-fg); text-decoration-thickness:1.5px;}
+  .sched-card-actions{display:flex; flex-direction:column; gap:6px; flex:0 0 auto;}
+  .sched-icon-btn{
+    width:30px; height:30px; border-radius:9px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text-2); display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .sched-icon-btn:hover{background:var(--surface-2); color:var(--text);}
+  .sched-icon-btn.danger{color:var(--status-bad-fg);}
+  .sched-icon-btn.danger:hover{background:var(--status-bad-bg);}
+  .sched-icon-btn svg{width:15px; height:15px;}
+
+  /* ---------- Schedule order table (wide container only) ---------- */
+  .sched-table{display:none;}
+  .sched-table td.sched-td-notes{white-space:normal; color:var(--text-3); min-width:200px;}
+  @container (min-width: 760px){
+    .sched-table{display:table;}
+    .sched-order-container .sched-card-list{display:none;}
+  }
+
+  /* ---------- Badges / chips ---------- */
+  .pill{
+    display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:100px;
+    font-size:11.5px; font-weight:700; white-space:nowrap;
+  }
+  .pill-good{background:var(--status-good-bg); color:var(--status-good-fg);}
+  .pill-pending{background:var(--status-pending-bg); color:var(--status-pending-fg);}
+  .pill-bad{background:var(--status-bad-bg); color:var(--status-bad-fg);}
+  .pill-completed-paid{background:#148a4d; color:#fff;}
+  .pill-completed-unpaid{background:var(--status-good-bg); color:var(--status-good-fg); border:2px solid var(--status-bad-fg); padding:1px 7px;}
+  .pill-scheduled-paid{background:var(--status-pending-bg); color:var(--status-pending-fg); border:2px solid var(--status-good-fg); padding:1px 7px;}
+  .pill-scheduled-unpaid{background:var(--status-pending-bg); color:var(--status-pending-fg); border:2px solid var(--status-bad-fg); padding:1px 7px;}
+  .pill-neutral{background:var(--surface-3); color:var(--text-2);}
+  .cleaner-chip{
+    display:inline-flex; align-items:center; gap:5px; padding:2px 8px 2px 5px; border-radius:100px;
+    background:var(--surface-2); font-size:11.5px; font-weight:600; color:var(--text-2); border:1px solid var(--border-soft);
+  }
+  .cleaner-dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto;}
+
+  /* ---------- Forms ---------- */
+  .field{display:flex; flex-direction:column; gap:5px; margin-bottom:13px; min-width:0;}
+  .field label{font-size:12px; font-weight:600; color:var(--text-2);}
+  .field .hint{font-size:11px; color:var(--text-3); font-weight:400;}
+  .field input[type="text"], .field input[type="number"], .field input[type="tel"],
+  .field input[type="date"], .field input[type="time"], .field input[type="password"], .field select, .field textarea{
+    border:1px solid var(--border); background:var(--bg); color:var(--text);
+    border-radius:12px; padding:9px 12px; width:100%;
+    /* 16px+ keeps iOS Safari from auto-zooming the page when a field is focused
+       (it zooms any focused input/select/textarea whose font-size is under 16px). */
+    font-size:16px;
+  }
+  .field textarea{resize:vertical; min-height:56px;}
+  .field input[type="file"]{
+    border:1px solid var(--border); background:var(--bg); color:var(--text-2);
+    border-radius:12px; padding:8px; width:100%; font-size:13px;
+  }
+  .field input[type="file"]::file-selector-button{
+    margin-right:10px; padding:7px 14px; border-radius:var(--radius-pill);
+    border:1px solid var(--accent); background:var(--accent); color:var(--accent-contrast);
+    font-weight:700; font-size:12.5px; cursor:pointer;
+  }
+  .field input[type="file"]::file-selector-button:hover{ background:var(--accent-strong); border-color:var(--accent-strong); }
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .checkline{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500;}
+  .form-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft);}
+  .form-error{color:var(--status-bad-fg); font-size:12px; margin-top:-4px; margin-bottom:10px;}
+  .chip-select{display:flex; flex-wrap:wrap; gap:7px;}
+  .chip-toggle{
+    padding:6px 11px; border-radius:100px; border:1px solid var(--border); background:var(--surface);
+    font-size:12.5px; font-weight:600; display:inline-flex; align-items:center; gap:6px;
+  }
+  .chip-toggle.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong);}
+
+  /* ---------- Table ---------- */
+  .table-wrap{overflow-x:auto;}
+  table{border-collapse:collapse; width:100%; min-width:520px;}
+  th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-3);
+    font-weight:700; padding:8px 10px; border-bottom:1px solid var(--border);
+  }
+  td{padding:10px 10px; border-bottom:1px solid var(--border-soft); font-size:13px; vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  td.num, th.num{text-align:right;}
+
+  /* ---------- Search ---------- */
+  .search-box{position:relative; max-width:320px; flex:1;}
+  .search-box input{
+    width:100%; padding:9px 14px 9px 35px; border-radius:var(--radius-pill); border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-size:16px;
+  }
+  .search-box svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:var(--text-3);}
+
+  /* ---------- Client cards ---------- */
+  .client-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(258px,1fr)); gap:12px;}
+  .client-card{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius-m);
+    padding:15px; box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:9px; text-align:left;
+    width:100%;
+  }
+  .client-card:hover{border-color:var(--accent);}
+  .client-card.has-debt{border:2px solid var(--status-bad-fg);}
+  .client-card.has-debt:hover{border-color:var(--status-bad-fg);}
+  /* Safari doesn't stretch flex children of a <button>, so force direct children
+     to full width — otherwise rows (esp. LTV) shrink-wrap: amount glued to the
+     label, divider stops short of the card edge. */
+  .client-card > *{width:100%;}
+  .client-debt-badge{
+    flex:0 0 auto; width:max-content; max-width:100%;
+    padding:4px 9px; border-radius:var(--radius-pill);
+    background:var(--status-bad-bg); color:var(--status-bad-fg);
+    font-size:11.5px; font-weight:700; white-space:nowrap; text-align:center;
+  }
+  .client-card-top{display:flex; align-items:center; gap:10px;}
+  .client-card .ltv{margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:9px; border-top:1px solid var(--border-soft);}
+  .client-card .ltv-left{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; min-width:0;}
+  .client-card:not(.has-debt) .ltv-left{width:100%; justify-content:space-between;}
+  .client-card .ltv b{font-family:'IBM Plex Mono'; font-size:15px;}
+
+  /* ---------- Calendar ---------- */
+  .cal-nav{display:flex; align-items:center; gap:10px;}
+  .cal-nav .label{font-weight:700; font-size:14.5px; min-width:150px; text-align:center; text-transform:capitalize;}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
+  .cal-dow{font-size:11px; font-weight:700; color:var(--text-3); text-align:center; padding-bottom:4px; text-transform:uppercase;}
+  .cal-cell{
+    position:relative;
+    min-height:92px; min-width:0; border:1px solid var(--border-soft); border-radius:10px; padding:6px 6px 7px;
+    display:flex; flex-direction:column; gap:3px; background:var(--surface); text-align:left; width:100%;
+  }
+  .cal-note-badge{
+    position:absolute; top:5px; right:6px; width:6px; height:6px; border-radius:50%;
+    background:var(--accent); box-shadow:0 0 0 1.5px var(--surface);
+  }
+  .cal-cell:hover{border-color:var(--accent);}
+  .cal-cell.muted{opacity:.42;}
+  .cal-cell.today{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset;}
+  .cal-daynum{font-size:12px; font-weight:700; color:var(--text-2);}
+  .cal-cell.today .cal-daynum{color:var(--accent-strong);}
+  .cal-chip{
+    display:flex; align-items:center;
+    font-size:10.5px; font-weight:600; padding:2px 6px; border-radius:6px; background:var(--accent-soft); color:var(--accent-strong);
+    overflow:hidden; text-align:left;
+  }
+  .cal-chip-label{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .cal-note-star{flex:0 0 auto; margin-left:3px; cursor:pointer; color:#c99a1e;}
+  .cal-chip.done{background:var(--status-good-bg); color:var(--status-good-fg);}
+  .cal-chip.cancel{background:var(--status-bad-bg); color:var(--status-bad-fg); text-decoration:line-through;}
+  .cal-more{font-size:10.5px; color:var(--text-3); font-weight:600;}
+  .cal-chip-list{display:flex; flex-direction:column; gap:3px;}
+  .cal-dot-list{display:none; flex-wrap:wrap; align-items:center; gap:3px; margin-top:auto;}
+  .cal-dot{width:6px; height:6px; border-radius:50%; flex:0 0 auto; background:var(--accent-strong);}
+  .cal-dot.done{background:var(--status-good-fg);}
+  .cal-dot.cancel{background:var(--status-bad-fg); opacity:.6;}
+  .cal-dot-more{font-size:8.5px; font-weight:700; color:var(--text-3);}
+  .service-dot{display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:4px; flex:0 0 auto; vertical-align:1px;}
+
+  /* ---------- Client search combobox (order form) ---------- */
+  .client-search-dropdown{
+    position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:20;
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    box-shadow:var(--shadow-2); max-height:220px; overflow-y:auto; padding:4px;
+  }
+  .client-search-item{
+    display:block; width:100%; text-align:left; padding:8px 10px; border-radius:7px;
+    background:none; border:none; font-size:13px; color:var(--text);
+  }
+  .client-search-item:hover{background:var(--surface-2);}
+  .client-search-empty{padding:8px 10px; font-size:12.5px; color:var(--text-3);}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(10,18,15,.5); backdrop-filter:blur(2px);
+    display:flex; align-items:flex-start; justify-content:center; padding:5vh 16px; z-index:100; overflow-y:auto;
+  }
+  .modal{
+    background:var(--surface); border-radius:var(--radius-l); box-shadow:var(--shadow-2);
+    width:100%; max-width:520px; padding:22px 24px 24px; margin-bottom:5vh;
+  }
+  .modal.wide{max-width:680px;}
+  .modal-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; gap:10px;}
+  .modal-head h3{font-size:16.5px; font-weight:800;}
+  .modal-close{background:none; border:none; color:var(--text-3); padding:4px; border-radius:7px;}
+  .modal-close:hover{background:var(--surface-2); color:var(--text);}
+
+  /* ---------- Photos ---------- */
+  .photo-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(92px,1fr)); gap:8px;}
+  .photo-thumb{position:relative; border-radius:9px; overflow:hidden; aspect-ratio:1; background:var(--surface-2); border:1px solid var(--border-soft);}
+  .photo-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .photo-thumb .del{
+    position:absolute; top:4px; right:4px; width:20px; height:20px; border-radius:6px;
+    background:rgba(10,18,15,.6); color:#fff; border:none; display:flex; align-items:center; justify-content:center;
+  }
+  .photo-add{
+    aspect-ratio:1; border-radius:9px; border:1.5px dashed var(--border); background:var(--surface-2);
+    display:flex; align-items:center; justify-content:center; color:var(--text-3); flex-direction:column; gap:3px; font-size:10.5px; font-weight:600;
+  }
+  .photo-add:hover{border-color:var(--accent); color:var(--accent);}
+  .lightbox{position:fixed; inset:0; background:rgba(6,12,10,.86); z-index:200; display:flex; align-items:center; justify-content:center; padding:24px;}
+  .lightbox img{max-width:100%; max-height:100%; border-radius:10px; box-shadow:var(--shadow-2);}
+  .lightbox .modal-close{position:absolute; top:18px; right:18px; background:rgba(255,255,255,.12); color:#fff;}
+
+  /* ---------- Detail drawer bits ---------- */
+  .detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-bottom:16px;}
+  .detail-item .k{font-size:11px; color:var(--text-3); font-weight:600; text-transform:uppercase; letter-spacing:.03em;}
+  .detail-item .v{font-size:13.5px; margin-top:5px; font-weight:500;}
+  .section-title{font-size:12.5px; font-weight:700; color:var(--text-2); margin:18px 0 9px; display:flex; align-items:center; justify-content:space-between;}
+
+  /* ---------- Chart ---------- */
+  .legend{display:flex; gap:16px; font-size:12px; color:var(--text-2); font-weight:600; margin-bottom:10px; flex-wrap:wrap;}
+  .chart-scroll{overflow-x:auto;}
+  .chart-svg{width:100%; height:auto; min-width:420px; display:block;}
+  .legend-item{display:flex; align-items:center; gap:6px;}
+  .legend-swatch{width:9px; height:9px; border-radius:2.5px;}
+
+  /* ---------- Toast ---------- */
+  #toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(8px); opacity:0; pointer-events:none;
+    background:var(--text); color:var(--bg); padding:10px 18px; border-radius:10px; font-size:13px; font-weight:600;
+    box-shadow:var(--shadow-2); z-index:300; transition:opacity .18s ease, transform .18s ease;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto;}
+
+  @media (max-width:820px){
+    /* On phones the outer "shell" card was just a second background frame
+       eating width for no benefit — drop it entirely so panels sit right
+       on the page background, edge to edge. */
+    #app{padding:0;}
+    .shell{background:transparent; border-radius:0; box-shadow:none; padding:0;}
+    .nav-links{display:none;}
+    /* Brand can now shrink and ellipsize instead of forcing the navbar
+       (logo + name + bell/gear/profile) wider than very narrow phones. */
+    .brand{flex:1 1 auto; min-width:0;}
+    .demo-mark{border-radius:11px; background:var(--accent); color:#fff; font-family:Manrope,sans-serif; font-size:21px; font-weight:800;}
+  .brand-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
+    .navbar{padding:7px; margin:6px 6px 22px;}
+    .page{padding:0 6px 78px;}
+    .mobile-nav{
+      display:flex; position:fixed; left:12px; right:12px; bottom:12px; z-index:50;
+      background:var(--surface); border-radius:var(--radius-pill); box-shadow:var(--shadow-2);
+      padding:6px; justify-content:space-around;
+    }
+    .mobile-nav .nav-item{flex-direction:column; gap:2px; padding:7px 4px; font-size:9.5px; flex:1; text-align:center; justify-content:center;}
+    .mobile-nav .nav-item svg{width:18px; height:18px;}
+    .two-col{grid-template-columns:1fr;}
+    .two-col-even{grid-template-columns:1fr;}
+    .detail-grid{grid-template-columns:1fr;}
+
+    /* Panels/cards: less padding so content has more room to breathe. */
+    .panel{padding:12px 10px;}
+    .kpi-tile{padding:12px 12px;}
+    .client-card{padding:12px;}
+
+
+    /* Calendar: shrink cells/gaps so 7 columns fit narrow screens, and swap
+       the per-order text chips (unreadable at this width) for small dots —
+       tapping the day still opens the full list in a modal. */
+    .cal-grid{gap:4px;}
+    .cal-cell{min-height:50px; padding:4px 3px 5px; border-radius:8px; gap:2px;}
+    .cal-daynum{font-size:10.5px;}
+    .cal-chip-list{display:none;}
+    .cal-dot-list{display:flex;}
+    .cal-dow{font-size:9.5px; padding-bottom:2px;}
+    .cal-nav .label{min-width:0; font-size:13px;}
+
+    /* Forms: stack paired fields instead of squeezing two inputs side by side. */
+    .field-row{grid-template-columns:1fr;}
+    .modal{padding:18px 16px 20px;}
+    .modal-overlay{padding:5vh 10px;}
+
+    /* Row lists (finances) shouldn't reserve a huge fixed scroll height on phones. */
+    .row-list-scroll{max-height:400px;}
+
+    /* Custom period range: native date inputs have a wide intrinsic minimum
+       width, so let the pair wrap onto their own lines on narrow phones
+       instead of forcing the topbar wider than the screen. */
+    .custom-range{flex-wrap:wrap; width:100%; gap:6px;}
+    .custom-range input[type="date"]{flex:1 1 auto; min-width:0; width:100%;}
+    .custom-range-dash{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important;} }
+</style>
+
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast"></div>
+
+<script>
+
+/* =========================================================================
+   demo crm — демонстрационная CRM
+   ========================================================================= */
+
+const ICONS = {
+  dashboard:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>`,
+  clients:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.3 20c0-3.5 2.6-6.1 5.7-6.1s5.7 2.6 5.7 6.1"/><circle cx="17" cy="9.2" r="2.5"/><path d="M14.9 20c.2-2.8 2-4.7 4.2-5"/></svg>`,
+  calendar:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>`,
+  cleaners:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.3 20c0-3.6 2.5-6.2 5.7-6.2s5.7 2.6 5.7 6.2"/><path d="M15.5 13.7l1.9 1.9 3.4-3.9"/></svg>`,
+  finances:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.2h18"/><circle cx="16.3" cy="14.3" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+  search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/></svg>`,
+  plus:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  trash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.7A1.5 1.5 0 0 1 10.5 3.2h3A1.5 1.5 0 0 1 15 4.7V7"/><path d="M6 7l1 13.3A1.5 1.5 0 0 0 8.5 21.8h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/></svg>`,
+  x:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>`,
+  camera:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.4-2.6h5.2L16 7"/><circle cx="12" cy="13.5" r="3.6"/></svg>`,
+  chevronLeft:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg>`,
+  chevronRight:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5l7 7-7 7"/></svg>`,
+  edit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l.8-3.8 10-10 3 3-10 10L4 20z"/><path d="M13.7 6.3l3 3"/></svg>`,
+  repeat:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.2M20 12a8 8 0 0 1-14 5.2"/><path d="M18 3.8v3h-3M6 20.2v-3h3"/></svg>`,
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+  info:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="8" r="0.2" fill="currentColor"/></svg>`,
+  bell:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 16c.6-1 1-2.5 1-4.6C6.5 7.7 8.8 5 12 5s5.5 2.7 5.5 6.4c0 2.1.4 3.6 1 4.6a1 1 0 0 1-.9 1.5H6.4a1 1 0 0 1-.9-1.5z"/><path d="M9.5 19.5a2.6 2.6 0 0 0 5 0"/></svg>`,
+  gear:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 4v2.1M12 17.9V20M4 12h2.1M17.9 12H20M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5"/></svg>`,
+  trendUp:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l6-6 4 4 6-8"/><path d="M15 6h5v5"/></svg>`,
+  moon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2z"/></svg>`,
+  logout:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5v-13A1.5 1.5 0 0 1 5.5 4H9"/><path d="M15.5 16l4-4-4-4"/><path d="M19 12H9"/></svg>`,
+  phone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5c1 0 1.9.6 2.3 1.6l.7 1.7c.3.8.1 1.7-.5 2.3l-1 1c1 2.3 2.9 4.2 5.2 5.2l1-1c.6-.6 1.5-.8 2.3-.5l1.7.7c1 .4 1.6 1.3 1.6 2.3v1.7c0 1.4-1.3 2.4-2.6 2c-4.7-1.4-9-5.7-10.4-10.4c-.4-1.3.6-2.6 2-2.6z"/></svg>`,
+};
+
+const CLEANER_COLORS = ['#2a78d6','#eb6834','#1baf7a','#c9862a','#e87ba4','#7a6ae0','#3f9a3f','#e0625f'];
+const RU_MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const RU_MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const RU_DOW = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const RU_DOW_ACC = ['понедельник','вторник','среду','четверг','пятницу','субботу','воскресенье'];
+const EXPENSE_CATEGORIES = ['Химия и расходники','Зарплата клинерам','Транспорт','Аренда/офис','Реклама','Инвентарь и техника','Прочее'];
+const SERVICE_TYPES = [
+  {id:'support',    label:'Поддерживающая уборка',      color:'#2fae5b'}, // зелёный
+  {id:'general',    label:'Генеральная уборка',          color:'#e0b400'}, // жёлтый
+  {id:'renovation', label:'Уборка после ремонта',        color:'#e5484d'}, // красный
+  {id:'windows',    label:'Мойка окон',                  color:'#2a78d6'}, // синий
+  {id:'offices',    label:'Офисы',                       color:'#e87ba4'}, // розовый
+  {id:'kitchen',    label:'Генеральная уборка кухни',    color:'#1c1c1e'}, // чёрный
+  {id:'bathroom',   label:'Генеральная уборка санузлов', color:'#8b5e3c'}, // коричневый
+];
+function serviceById(id){ return SERVICE_TYPES.find(s=>s.id===id); }
+function serviceColor(serviceId){ return (serviceById(serviceId)||{}).color || null; }
+
+/* ---------------- theme ---------------- */
+const THEME_KEY = 'demo-crm-theme';
+function getEffectiveTheme(){
+  const attr = document.documentElement.getAttribute('data-theme');
+  if(attr==='dark' || attr==='light') return attr;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  try{ localStorage.setItem(THEME_KEY, theme); }catch(e){}
+}
+function toggleTheme(){
+  applyTheme(getEffectiveTheme()==='dark' ? 'light' : 'dark');
+  render();
+}
+(function restoreTheme(){
+  try{
+    const saved = localStorage.getItem(THEME_KEY);
+    if(saved==='dark' || saved==='light') document.documentElement.setAttribute('data-theme', saved);
+  }catch(e){}
+})();
+
+/* ---------------- utils ---------------- */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function uid(prefix){ return (prefix||'id')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function todayISO(){ return toISO(new Date()); }
+function toISO(d){ const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
+function parseISO(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y, m-1, d); }
+function formatMoney(n){ n = Number(n)||0; return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(n)+' ₽'; }
+function formatOrderAmount(o){
+  if(o.isRange){
+    const fmt = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Number(n)||0);
+    return `${fmt(o.amountMin)}–${fmt(o.amountMax)} ₽`;
+  }
+  return formatMoney(o.amount);
+}
+function formatDateLong(s){ if(!s) return '—'; const d=parseISO(s); return `${d.getDate()} ${RU_MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+function formatDateShort(s){ if(!s) return '—'; const d=parseISO(s); return `${d.getDate()} ${RU_MONTHS[d.getMonth()].slice(0,3)}`; }
+function formatDateWithDow(s){ if(!s) return '—'; const d=parseISO(s); const dow = RU_DOW[(d.getDay()+6)%7]; return `${dow}, ${d.getDate()} ${RU_MONTHS[d.getMonth()]}`; }
+function formatDateTimeSched(dateStr, timeStr){
+  if(!dateStr) return '—';
+  const d = parseISO(dateStr);
+  const dd = String(d.getDate()).padStart(2,'0'), mm = String(d.getMonth()+1).padStart(2,'0');
+  const dow = RU_DOW_ACC[(d.getDay()+6)%7];
+  return `${dd}.${mm}.${d.getFullYear()} (${dow})${timeStr?' '+timeStr:''}`;
+}
+function initials(name){ const p=(name||'?').trim().split(/\s+/); return ((p[0]?.[0]||'')+(p[1]?.[0]||'')).toUpperCase() || '?'; }
+function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+function addInterval(dateStr, type){
+  const d = parseISO(dateStr);
+  if(type==='weekly') d.setDate(d.getDate()+7);
+  else if(type==='biweekly') d.setDate(d.getDate()+14);
+  else if(type==='monthly') d.setMonth(d.getMonth()+1);
+  else if(type==='every4weeks') d.setDate(d.getDate()+28);
+  return toISO(d);
+}
+function recurrenceLabel(type){
+  return {weekly:'Раз в неделю', biweekly:'Раз в 2 недели', monthly:'Раз в месяц', every4weeks:'Раз в 4 недели', none:'Без повтора'}[type] || '';
+}
+function orderIsPaid(o){ return o.paid === true || (o.paid == null && o.status==='completed'); }
+function orderIsCompleted(o){ return o.status==='completed'; }
+function orderIsScheduled(o){ return o.status==='scheduled'; }
+function statusLabel(o){
+  if(o.status==='cancelled') return 'Отменён';
+  return `${o.status==='completed'?'Выполнен':'Запланирован'} · ${orderIsPaid(o)?'оплачен':'не оплачен'}`;
+}
+function statusPillClass(o){
+  if(o.status==='cancelled') return 'pill-bad';
+  return `pill-${o.status==='completed'?'completed':'scheduled'}-${orderIsPaid(o)?'paid':'unpaid'}`;
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+/* ---------------- isolated local demo store ---------------- */
+const DEMO = true;
+const DEMO_STORAGE_KEY = 'demo-crm-data-v1';
+const local = { clients:[], cleaners:[], orders:[], expenses:[], dayNotes:[], salaryOverrides:[] };
+const localSub = { clients:[], cleaners:[], orders:[], expenses:[], dayNotes:[], salaryOverrides:[] };
+const localPhotos = {};
+function saveLocalData(){
+  try { localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify({collections:local, photos:localPhotos})); }
+  catch(e){ console.warn('Не удалось сохранить данные в браузере', e); }
+}
+function loadLocalData(){
+  try {
+    const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+    if(!raw) return false;
+    const saved = JSON.parse(raw);
+    if(!saved || !saved.collections || !Array.isArray(saved.collections.clients) || !Array.isArray(saved.collections.orders)) return false;
+    for(const key of Object.keys(local)) local[key] = Array.isArray(saved.collections[key]) ? saved.collections[key] : [];
+    Object.assign(localPhotos, saved.photos || {});
+    return true;
+  }catch(e){ console.warn('Не удалось прочитать данные браузера', e); return false; }
+}
+function notifyLocal(col){ (localSub[col]||[]).forEach(fn=>fn(local[col].slice())); }
+function subscribeCollection(col, cb){
+  localSub[col].push(cb);
+  cb(local[col].slice());
+  return () => { localSub[col] = localSub[col].filter(f=>f!==cb); };
+}
+async function addDoc(col, data){
+  const id = uid(col);
+  local[col].push({id, ...data});
+  saveLocalData(); notifyLocal(col);
+  return id;
+}
+async function updateDocById(col, id, data){
+  const item = local[col].find(x=>x.id===id);
+  if(item) Object.assign(item, data);
+  saveLocalData(); notifyLocal(col);
+}
+async function setDocById(col, id, data){
+  const item = local[col].find(x=>x.id===id);
+  if(item) Object.assign(item, data); else local[col].push({id, ...data});
+  saveLocalData(); notifyLocal(col);
+}
+async function deleteDocById(col, id){
+  local[col] = local[col].filter(x=>x.id!==id);
+  saveLocalData(); notifyLocal(col);
+}
+async function addPhoto(parentPath, photo){
+  const id = uid('photo');
+  localPhotos[parentPath] = localPhotos[parentPath]||[];
+  localPhotos[parentPath].unshift({id, ...photo});
+  saveLocalData();
+  return id;
+}
+async function getPhotos(parentPath){ return (localPhotos[parentPath]||[]).slice(); }
+async function deletePhoto(parentPath, photoId){
+  localPhotos[parentPath] = (localPhotos[parentPath]||[]).filter(p=>p.id!==photoId);
+  saveLocalData();
+}
+
+/* ---------------- app state ---------------- */
+const state = {
+  view: 'schedule',
+  clients: [], cleaners: [], orders: [], expenses: [], dayNotes: [], salaryOverrides: [],
+  clientSearch: '',
+  dashPeriod: 'month',
+  dashCustomFrom: monthBounds(new Date().getFullYear(), new Date().getMonth())[0],
+  dashCustomTo: todayISO(),
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth(),
+  financePeriod: 'month',
+  financeCustomFrom: monthBounds(new Date().getFullYear(), new Date().getMonth())[0],
+  financeCustomTo: todayISO(),
+  modal: null, // {type:'clientDetail'|'clientForm'|'orderForm'|'day'|'cleanerForm'|'expenseForm', ...}
+  loadedFlags: {clients:false, cleaners:false, orders:false, expenses:false, dayNotes:false, salaryOverrides:false},
+};
+function isFullyLoaded(){ return DEMO || Object.values(state.loadedFlags).every(Boolean); }
+let activeCleanerSet = new Set(); // used by order form modal
+let currentPhotosClientId = null;
+let currentPhotosCache = [];
+let currentPhotosOrderId = null;
+let currentOrderPhotosCache = [];
+
+/* ---------------- derived data ---------------- */
+function clientById(id){ return state.clients.find(c=>c.id===id); }
+function cleanerById(id){ return state.cleaners.find(c=>c.id===id); }
+/* Stable secondary sort: cancelled orders always sink to the bottom of a list,
+   keeping whatever primary order (date, time…) they already had otherwise. */
+function sortCancelledLast(list){
+  return list.sort((a,b)=> (a.status==='cancelled')-(b.status==='cancelled'));
+}
+function ordersForClient(clientId){
+  return sortCancelledLast(state.orders.filter(o=>o.clientId===clientId).sort((a,b)=> (b.date+ (b.time||'')).localeCompare(a.date+(a.time||''))));
+}
+function clientLTV(clientId){
+  return state.orders.filter(o=>o.clientId===clientId && orderIsCompleted(o) && !o.isRange).reduce((s,o)=>s+(Number(o.amount)||0),0);
+}
+function clientLastOrder(clientId){
+  const list = ordersForClient(clientId).filter(o=>o.status!=='cancelled');
+  return list[0] || null;
+}
+function monthBounds(year, month){
+  const from = `${year}-${String(month+1).padStart(2,'0')}-01`;
+  const lastDay = new Date(year, month+1, 0).getDate();
+  const to = `${year}-${String(month+1).padStart(2,'0')}-${String(lastDay).padStart(2,'0')}`;
+  return [from, to];
+}
+function incomeInRange(from, to){
+  return state.orders.filter(o=>orderIsCompleted(o) && orderIsPaid(o) && !o.isRange && o.date>=from && o.date<=to).reduce((s,o)=>s+(Number(o.amount)||0),0);
+}
+function debtInRange(from, to){
+  return state.orders.filter(o=>orderIsCompleted(o) && !orderIsPaid(o) && !o.isRange && o.date>=from && o.date<=to).reduce((s,o)=>s+(Number(o.amount)||0),0);
+}
+function expensesInRange(from, to){
+  return state.expenses.filter(e=>e.date>=from && e.date<=to).reduce((s,e)=>s+(Number(e.amount)||0),0);
+}
+/* ---------------- payroll: 40% of a completed order, split across its assigned cleaners ---------------- */
+const SALARY_RATE = 0.4;
+function cleanerAutoSalary(cleanerId, from, to){
+  return state.orders
+    .filter(o=>o.status==='completed' && !o.isRange && o.date>=from && o.date<=to && (o.cleanerIds||[]).includes(cleanerId))
+    .reduce((sum,o)=>{
+      const n = (o.cleanerIds||[]).length || 1;
+      return sum + (Number(o.amount)||0) * SALARY_RATE / n;
+    }, 0);
+}
+function salaryOverrideDocId(cleanerId, from, to){ return `${cleanerId}__${from}__${to}`; }
+function salaryOverrideFor(cleanerId, from, to){
+  return state.salaryOverrides.find(x=>x.id===salaryOverrideDocId(cleanerId, from, to));
+}
+function cleanerFinalSalary(cleanerId, from, to){
+  const ov = salaryOverrideFor(cleanerId, from, to);
+  return ov ? (Number(ov.amount)||0) : cleanerAutoSalary(cleanerId, from, to);
+}
+function cleanerOrderCount(cleanerId, from, to){
+  return state.orders.filter(o=>o.status==='completed' && o.date>=from && o.date<=to && (o.cleanerIds||[]).includes(cleanerId)).length;
+}
+/* Salary is only ever tracked/edited at whole-calendar-month granularity (see
+   ensureSalaryExpensesSynced below for why). Returns {year,month,from,to} when
+   [from,to] is exactly one full month, else null — callers use this to decide
+   whether an "edit salary" action makes sense for the period on screen. */
+function singleCalendarMonth(from, to){
+  const months = monthsInRange(from, to);
+  if(months.length !== 1) return null;
+  const {year, month} = months[0];
+  const [mf, mt] = monthBounds(year, month);
+  return (from===mf && to===mt) ? {year, month, from:mf, to:mt} : null;
+}
+/* Display-only aggregates for an arbitrary period: sum the canonical per-month
+   figure for every whole month it covers, and for a month it only partially
+   covers (the edges of a custom range), fall back to a plain 40% calc over
+   just that slice — never written to Firestore, never overridable, so this
+   can't create the kind of overlapping duplicate docs ensureSalaryExpensesSynced
+   used to produce when it was keyed to whatever period the UI happened to show. */
+function cleanerAutoSalaryForPeriod(cleanerId, from, to){
+  return monthsInRange(from, to).reduce((sum, {year, month})=>{
+    const [mf, mt] = monthBounds(year, month);
+    const f = mf < from ? from : mf, t = mt > to ? to : mt;
+    return sum + cleanerAutoSalary(cleanerId, f, t);
+  }, 0);
+}
+function cleanerSalaryForPeriod(cleanerId, from, to){
+  return monthsInRange(from, to).reduce((sum, {year, month})=>{
+    const [mf, mt] = monthBounds(year, month);
+    const f = mf < from ? from : mf, t = mt > to ? to : mt;
+    return sum + (f===mf && t===mt ? cleanerFinalSalary(cleanerId, mf, mt) : cleanerAutoSalary(cleanerId, f, t));
+  }, 0);
+}
+/* Keeps exactly one "Зарплата клинерам" expense per cleaner per calendar month,
+   mirroring cleanerFinalSalary() for that month. Deliberately ignores whatever
+   period is selected in the Finances UI — it used to sync against the
+   currently-displayed (from,to), so every custom range anyone ever viewed left
+   behind its own permanent, overlapping expense doc that never got cleaned up,
+   and summed together with all the others into wildly inflated totals. Months
+   come from both completed orders and any existing overrides, so an override
+   on a month that later has zero orders still gets reconciled (down to zero,
+   i.e. deleted) instead of lingering. */
+function salaryOrderDocId(orderId, cleanerId){ return `${orderId}__${cleanerId}`; }
+/* One expense entry per (order, cleaner) — dated on the order itself, so a
+   cleaner's 40% cut shows up in Расходы the same way each order shows up in
+   Доходы: day by day, tied to the actual job. Skipped for a cleaner+month
+   that has a manual override (see below) — that month gets one summary line
+   instead of being itemized, since the owner explicitly overrode the total. */
+async function syncOrderSalaryExpenses(order){
+  const cleanerIds = order.cleanerIds || [];
+  const n = cleanerIds.length || 1;
+  const shouldPay = order.status==='completed' && !order.isRange && order.date;
+  const perCleaner = shouldPay ? Math.round((Number(order.amount)||0) * SALARY_RATE / n) : 0;
+  const [monthFrom, monthTo] = shouldPay ? monthBounds(parseISO(order.date).getFullYear(), parseISO(order.date).getMonth()) : [null,null];
+  for(const k of state.cleaners){
+    const id = salaryOrderDocId(order.id, k.id);
+    const existing = state.expenses.find(e=>e.id===id);
+    const overridden = shouldPay && salaryOverrideFor(k.id, monthFrom, monthTo);
+    const want = shouldPay && perCleaner>0 && cleanerIds.includes(k.id) && !overridden;
+    if(want){
+      if(!existing || Math.round(Number(existing.amount)||0)!==perCleaner){
+        await setDocById('expenses', id, {
+          date: order.date, amount: perCleaner, category:'Зарплата клинерам',
+          description: `${k.name} · ${order.clientName||'Клиент удалён'}${order.service?' · '+order.service:''}`,
+          cleanerId: k.id, orderId: order.id, auto: true,
+        });
+      }
+    }else if(existing){
+      await deleteDocById('expenses', id);
+    }
+  }
+}
+/* A cleaner+month with a manual override collapses to one summary line
+   (dated at month-end) instead of itemized per-order entries — there's no
+   sane way to spread an arbitrary override number back across individual
+   jobs, so this is the one place salary still aggregates by month. */
+async function syncOverrideSummaryExpenses(){
+  for(const ov of state.salaryOverrides){
+    if(!ov.from || !ov.to) continue;
+    const amount = Math.round(Number(ov.amount)||0);
+    const id = salaryOverrideDocId(ov.cleanerId, ov.from, ov.to);
+    const existing = state.expenses.find(e=>e.id===id);
+    const k = cleanerById(ov.cleanerId);
+    if(amount > 0){
+      if(!existing || Math.round(Number(existing.amount)||0)!==amount){
+        await setDocById('expenses', id, {
+          date: ov.to, amount, category:'Зарплата клинерам',
+          description: `Зарплата — ${k?.name||''} (итог за месяц)`,
+          cleanerId: ov.cleanerId, salaryFrom: ov.from, salaryTo: ov.to, auto: true,
+        });
+      }
+    }else if(existing){
+      await deleteDocById('expenses', id);
+    }
+  }
+  // An override that got reset to auto shouldn't leave its summary line behind.
+  const liveOverrideIds = new Set(state.salaryOverrides.map(ov=>salaryOverrideDocId(ov.cleanerId, ov.from, ov.to)));
+  for(const e of state.expenses){
+    if(e.auto && e.salaryFrom && !e.orderId && !liveOverrideIds.has(e.id)) await deleteDocById('expenses', e.id);
+  }
+}
+async function ensureSalaryExpensesSynced(){
+  for(const o of state.orders) await syncOrderSalaryExpenses(o);
+  const orderIds = new Set(state.orders.map(o=>o.id));
+  for(const e of state.expenses){
+    if(e.auto && e.orderId && !orderIds.has(e.orderId)) await deleteDocById('expenses', e.id);
+  }
+  await syncOverrideSummaryExpenses();
+}
+function upcomingOrders(days){
+  const from = todayISO();
+  const toD = new Date(); toD.setDate(toD.getDate()+days);
+  const to = toISO(toD);
+  return state.orders
+    .filter(o=>o.status==='scheduled' && o.date>=from && o.date<=to)
+    .sort((a,b)=> (a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+}
+function ordersOnDate(dateStr){
+  return sortCancelledLast(state.orders.filter(o=>o.date===dateStr).sort((a,b)=> (a.time||'').localeCompare(b.time||'')));
+}
+function dayNoteFor(dateStr){
+  const n = state.dayNotes.find(x=>x.id===dateStr);
+  return n?.text || '';
+}
+function showOrderNote(orderId){
+  const o = state.orders.find(x=>x.id===orderId);
+  if(!o || !o.notes) return;
+  openModal({type:'noteView', text:o.notes});
+}
+function modalNoteView(m){
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal" style="max-width:360px;">
+      <div class="modal-head"><h3>Заметка</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <p style="font-size:13.5px; color:var(--text); white-space:pre-wrap; margin:0;">${esc(m.text)}</p>
+    </div>
+  </div>`;
+}
+function completedOrdersInRange(from, to){
+  return state.orders.filter(o=>o.status==='completed' && o.date>=from && o.date<=to);
+}
+function newClientsInRange(from, to){
+  return state.clients.filter(c=>c.createdAt && c.createdAt>=from && c.createdAt<=to).length;
+}
+/* period presets for the dashboard's / finances' period switcher */
+function periodBounds(period, customFrom, customTo){
+  const now = new Date();
+  if(period==='prevMonth'){
+    const m = now.getMonth()===0 ? 11 : now.getMonth()-1;
+    const y = now.getMonth()===0 ? now.getFullYear()-1 : now.getFullYear();
+    const [f,t] = monthBounds(y,m);
+    const m2 = m===0?11:m-1, y2 = m===0?y-1:y;
+    const [f2,t2] = monthBounds(y2,m2);
+    return {from:f, to:t, prevFrom:f2, prevTo:t2, label:'за прошлый месяц', pillLabel:'Прошлый месяц'};
+  }
+  if(period==='year'){
+    const f = `${now.getFullYear()}-01-01`, t = `${now.getFullYear()}-12-31`;
+    const f2 = `${now.getFullYear()-1}-01-01`, t2 = `${now.getFullYear()-1}-12-31`;
+    return {from:f, to:t, prevFrom:f2, prevTo:t2, label:'за этот год', pillLabel:'Этот год'};
+  }
+  if(period==='prevYear'){
+    const y = now.getFullYear()-1;
+    const f = `${y}-01-01`, t = `${y}-12-31`;
+    const f2 = `${y-1}-01-01`, t2 = `${y-1}-12-31`;
+    return {from:f, to:t, prevFrom:f2, prevTo:t2, label:'за прошлый год', pillLabel:'Прошлый год'};
+  }
+  if(period==='custom'){
+    const rawF = customFrom || todayISO(), rawT = customTo || todayISO();
+    const f = rawF <= rawT ? rawF : rawT, t = rawF <= rawT ? rawT : rawF;
+    const days = Math.round((parseISO(t) - parseISO(f)) / 86400000) + 1;
+    const prevTo = toISO(new Date(parseISO(f).getTime() - 86400000));
+    const prevFrom = toISO(new Date(parseISO(f).getTime() - days*86400000));
+    return {from:f, to:t, prevFrom, prevTo, label:'за выбранный период', pillLabel:'Свой период'};
+  }
+  const [f,t] = monthBounds(now.getFullYear(), now.getMonth());
+  const pm = now.getMonth()===0 ? 11 : now.getMonth()-1;
+  const py = now.getMonth()===0 ? now.getFullYear()-1 : now.getFullYear();
+  const [f2,t2] = monthBounds(py,pm);
+  return {from:f, to:t, prevFrom:f2, prevTo:t2, label:'за этот месяц', pillLabel:'Этот месяц'};
+}
+function monthsInRange(from, to, cap){
+  const f = parseISO(from), t = parseISO(to);
+  const months = [];
+  let y = f.getFullYear(), m = f.getMonth();
+  const endY = t.getFullYear(), endM = t.getMonth();
+  while((y < endY || (y===endY && m<=endM)) && months.length < (cap||36)){
+    months.push({year:y, month:m});
+    m++; if(m>11){ m=0; y++; }
+  }
+  return months;
+}
+/* shared period-picker control used by both the dashboard and finances topbars */
+function periodPickerHtml(period, customFrom, customTo, keyPeriod, keyFrom, keyTo){
+  const opts = [
+    ['month','Этот месяц'], ['prevMonth','Прошлый месяц'],
+    ['year','Этот год'], ['prevYear','Прошлый год'],
+    ['custom','Свой период'],
+  ];
+  return `
+    <div class="pill-static" style="padding:9px 14px;">
+      <select aria-label="Период" onchange="state.${keyPeriod}=this.value; render();" style="border:none; background:transparent; font-weight:700; padding:0; cursor:pointer; appearance:none;">
+        ${opts.map(([v,l])=>`<option value="${v}" ${period===v?'selected':''}>${l}</option>`).join('')}
+      </select>
+      ${ICONS.chevronRight.replace('viewBox="0 0 24 24"', 'viewBox="0 0 24 24" style="transform:rotate(90deg); width:12px; height:12px; opacity:.6;"')}
+    </div>
+    ${period==='custom' ? `
+    <div class="custom-range">
+      <input type="date" class="btn" aria-label="С" value="${customFrom||''}" onchange="state.${keyFrom}=this.value; render();">
+      <span class="custom-range-dash">—</span>
+      <input type="date" class="btn" aria-label="По" value="${customTo||''}" onchange="state.${keyTo}=this.value; render();">
+    </div>` : ''}
+  `;
+}
+function pctChange(cur, prev){
+  if(prev===0) return cur===0 ? 0 : null;
+  return ((cur-prev)/prev)*100;
+}
+function changePillHtml(pct){
+  if(pct===null) return `<span class="change-pill flat">н/д</span>`;
+  const dir = pct>0.05?'up':(pct<-0.05?'down':'flat');
+  const arrow = dir==='up'?'↑':(dir==='down'?'↓':'·');
+  return `<span class="change-pill ${dir}">${arrow} ${Math.abs(pct).toFixed(1)}%</span>`;
+}
+function cssVar(name, fallback){
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
+function hexInterp(hexA, hexB, t){
+  const a = [1,3,5].map(i=>parseInt(hexA.slice(i,i+2),16));
+  const b = [1,3,5].map(i=>parseInt(hexB.slice(i,i+2),16));
+  const c = a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  return '#'+c.map(v=>clamp(v,0,255).toString(16).padStart(2,'0')).join('');
+}
+
+/* ---------------- auth ---------------- */
+let dataSubscribed = false;
+
+function startDataSubscriptions(){
+  if(dataSubscribed) return;
+  dataSubscribed = true;
+  subscribeCollection('clients', list => { state.clients = list.sort((a,b)=>(a.name||'').localeCompare(b.name||'','ru')); state.loadedFlags.clients=true; render(); });
+  subscribeCollection('cleaners', list => { state.cleaners = list.sort((a,b)=>(a.name||'').localeCompare(b.name||'','ru')); state.loadedFlags.cleaners=true; render(); });
+  subscribeCollection('orders', list => { state.orders = list; state.loadedFlags.orders=true; autoCompletePastOrders(); render(); });
+  subscribeCollection('expenses', list => { state.expenses = list.sort((a,b)=> b.date.localeCompare(a.date)); state.loadedFlags.expenses=true; render(); });
+  subscribeCollection('dayNotes', list => { state.dayNotes = list; state.loadedFlags.dayNotes=true; render(); });
+  subscribeCollection('salaryOverrides', list => { state.salaryOverrides = list; state.loadedFlags.salaryOverrides=true; render(); });
+  setInterval(autoCompletePastOrders, 5*60*1000);
+}
+/* Orders left "scheduled" past their day (or past 20:00 on the day itself) with nobody
+   having touched their status are treated as done automatically. Range-priced orders
+   (isRange) are skipped — their status/income stay manual until someone resolves the
+   price. Idempotent: only orders still 'scheduled' match, so this converges after the
+   one snapshot round-trip its own writes cause. */
+function autoCompletePastOrders(){
+  if(!state.orders.length) return;
+  const todayStr = todayISO();
+  const nowTime = new Date().toTimeString().slice(0,5);
+  state.orders
+    .filter(o => o.status==='scheduled' && !o.isRange && (o.date < todayStr || (o.date===todayStr && nowTime>='20:00')))
+    .forEach(o => updateDocById('orders', o.id, {status:'completed', paid:orderIsPaid(o)}));
+}
+function initApp(){
+  if(!loadLocalData()){ seedDemoData(); saveLocalData(); }
+  startDataSubscriptions();
+  render();
+}
+
+function seedDemoData(){
+  const y0 = new Date().getFullYear(), m0 = new Date().getMonth();
+  const dm = (monthOffset, day) => toISO(new Date(y0, m0+monthOffset, day));
+  const today = todayISO();
+
+  /* ---- clients ---- */
+  const clientDefs = [
+    {name:'Ирина Примерова', phone:'+7 000 000-00-01', address:'ул. Примерная, 12, кв. 4', notes:'Есть домашний питомец.', created:dm(-5,12)},
+    {name:'Офис «Маяк»', phone:'+7 000 000-00-02', address:'пр. Демонстрационный, 8, офис 3', notes:'Уборка после рабочего дня.', created:dm(-5,20)},
+    {name:'Марат Тестов', phone:'+7 000 000-00-03', address:'ул. Образцовая, 7', notes:'', created:dm(-4,15)},
+    {name:'Светлана Макетова', phone:'+7 000 000-00-04', address:'ул. Условная, 3, кв. 12', notes:'Использовать гипоаллергенные средства.', created:dm(-4,9)},
+    {name:'Салон «Линия»', phone:'+7 000 000-00-05', address:'ул. Иллюстративная, 28', notes:'Уборка до открытия.', created:dm(-3,24)},
+    {name:'Егор Демин', phone:'+7 000 000-00-06', address:'ул. Учебная, 31, кв. 9', notes:'', created:dm(-3,11)},
+    {name:'Офис «Горизонт»', phone:'+7 000 000-00-07', address:'ул. Вымышленная, 51, офис 8', notes:'Позвонить за 30 минут.', created:dm(-2,7)},
+    {name:'Наталья Пробная', phone:'+7 000 000-00-08', address:'ул. Примерная, 15, кв. 6', notes:'Удобное время — после обеда.', created:dm(-2,18)},
+    {name:'Коворкинг «Точка»', phone:'+7 000 000-00-09', address:'пр. Условный, 8', notes:'Санузлы и кухня — каждый визит.', created:dm(-1,5)},
+    {name:'Алексей Макетов', phone:'+7 000 000-00-10', address:'ул. Демонстрационная, 96, кв. 14', notes:'Генеральная уборка после ремонта.', created:dm(0,2)},
+  ];
+  const clientIds = clientDefs.map(()=>uid('c'));
+  local.clients = clientDefs.map((c,i)=>({id:clientIds[i], name:c.name, phone:c.phone, address:c.address, notes:c.notes, createdAt:c.created}));
+  const [c1,c2,c3,c4,c5,c6,c7,c8,c9,c10] = clientIds;
+
+  /* ---- cleaners ---- */
+  const cleanerDefs = [
+    {name:'Анна Примерова', phone:'+7 000 000-01-01'},
+    {name:'Дмитрий Макетов', phone:'+7 000 000-01-02'},
+    {name:'Юлия Тестова', phone:'+7 000 000-01-03'},
+    {name:'Ольга Образцова', phone:'+7 000 000-01-04'},
+    {name:'Максим Демин', phone:'+7 000 000-01-05'},
+  ];
+  const cleanerIds = cleanerDefs.map(()=>uid('k'));
+  local.cleaners = cleanerDefs.map((c,i)=>({id:cleanerIds[i], name:c.name, phone:c.phone, color:CLEANER_COLORS[i], active:true}));
+  const [k1,k2,k3,k4,k5] = cleanerIds;
+  const clName = id => (local.clients.find(c=>c.id===id)||{}).name || '';
+  const cName = id => (local.cleaners.find(c=>c.id===id)||{}).name || '';
+
+  /* ---- orders ---- */
+  const orders = [];
+  function addOrder({clientId, date, time, amount, cleaners, status, service='', serviceId=null, area=null, notes='', seriesId=null, recurrenceType='none', isRange=false, amountMin=null, amountMax=null, paid=null}){
+    orders.push({
+      id: uid('o'), clientId, clientName: clName(clientId), date, time, amount,
+      isRange, amountMin, amountMax, area,
+      cleanerIds: cleaners, cleanerNames: cleaners.map(cName),
+      status, paid, service, serviceId, notes, seriesId, recurrenceType, createdAt: date,
+    });
+  }
+
+  // Recurring series — generated from 8 months ago through a few weeks ahead;
+  // anything before today is completed, anything from today on is scheduled.
+  const series = [
+    {clientId:c2, amount:5400, cleaners:[k2,k3], type:'weekly',   time:'19:30', anchorDay:3,  seriesId:'s_mayak'},
+    {clientId:c9, amount:6100, cleaners:[k5],    type:'weekly',   time:'08:00', anchorDay:2,  seriesId:'s_tochka'},
+    {clientId:c5, amount:4800, cleaners:[k1],    type:'weekly',   time:'09:00', anchorDay:4,  seriesId:'s_salon'},
+    {clientId:c7, amount:7200, cleaners:[k2,k4], type:'biweekly', time:'18:00', anchorDay:6,  seriesId:'s_stroy'},
+    {clientId:c1, amount:3200, cleaners:[k1],    type:'biweekly', time:'11:00', anchorDay:5,  seriesId:'s_sokolova'},
+    {clientId:c8, amount:3400, cleaners:[k4],    type:'biweekly', time:'13:00', anchorDay:9,  seriesId:'s_gricenko'},
+    {clientId:c4, amount:2100, cleaners:[k3],    type:'monthly',  time:'09:00', anchorDay:1,  seriesId:'s_panova'},
+  ];
+  const scheduleCutoff = toISO(new Date(new Date().getFullYear(), new Date().getMonth()+3, new Date().getDate()));
+  series.forEach(s=>{
+    let date = dm(-5, s.anchorDay);
+    let guard = 0;
+    while(date <= scheduleCutoff && guard < 60){
+      guard++;
+      addOrder({clientId:s.clientId, date, time:s.time, amount:s.amount, cleaners:s.cleaners,
+        status: date < today ? 'completed' : 'scheduled', paid:date < today ? true : s.clientId===c2,
+        service:'Поддерживающая уборка', serviceId:'support', seriesId:s.seriesId, recurrenceType:s.type});
+      date = addInterval(date, s.type);
+    }
+  });
+
+  // One-off completed jobs for non-recurring apartment clients, spread across months.
+  [
+    {clientId:c3, mo:-7, day:22, amount:2600, cleaners:[k1], notes:'Уборка после ремонта'},
+    {clientId:c3, mo:-4, day:14, amount:2800, cleaners:[k2], notes:''},
+    {clientId:c3, mo:-1, day:19, amount:2700, cleaners:[k1], notes:''},
+    {clientId:c6, mo:-5, day:16, amount:2900, cleaners:[k3], notes:''},
+    {clientId:c6, mo:-3, day:21, amount:3000, cleaners:[k5], notes:''},
+    {clientId:c6, mo:-1, day:6,  amount:2900, cleaners:[k3], notes:''},
+    {clientId:c10,mo:-1, day:29, amount:4200, cleaners:[k2,k4], notes:'Генеральная уборка после ремонта'},
+  ].forEach(o=> addOrder({clientId:o.clientId, date:dm(o.mo,o.day), time:'12:00', amount:o.amount, cleaners:o.cleaners, status:'completed', paid:o.clientId===c3 && o.mo===-1 ? false : true, notes:o.notes}));
+
+  // Upcoming one-off scheduled jobs, spread over the next three months.
+  const inDays = days => { const d = new Date(); d.setDate(d.getDate()+days); return toISO(d); };
+  addOrder({clientId:c3,  date:inDays(5), time:'10:00', amount:2700, cleaners:[k1], status:'scheduled', service:'Генеральная уборка', serviceId:'general', notes:''});
+  addOrder({clientId:c10, date:inDays(24), time:'15:00', amount:3900, cleaners:[k4], status:'scheduled', service:'Мойка окон', serviceId:'windows', area:65, notes:'Мытьё окон'});
+  addOrder({clientId:c6,  date:inDays(52), time:'11:00', amount:3000, cleaners:[k3], status:'scheduled', service:'Поддерживающая уборка', serviceId:'support', notes:''});
+  addOrder({clientId:c8,  date:inDays(80), time:'12:00', amount:0, isRange:true, amountMin:4000, amountMax:6000, cleaners:[k2], status:'scheduled', service:'Уборка после ремонта', serviceId:'renovation', notes:'Точная цена после осмотра объекта'});
+
+  // A couple of cancelled orders, for realism.
+  addOrder({clientId:c6, date:dm(-2,12), time:'14:00', amount:2900, cleaners:[k2], status:'cancelled', notes:'Клиент перенёс'});
+  addOrder({clientId:c8, date:dm(-1,23), time:'13:00', amount:3400, cleaners:[k4], status:'cancelled', notes:'Отмена из-за погоды'});
+
+  local.orders = orders;
+
+  /* ---- expenses, sized off each month's completed income for a healthy ~48-52% margin ---- */
+  const expenses = [];
+  function addExpense(date, category, amount, description){
+    if(date > today) return; // never book expenses in the future
+    expenses.push({id:uid('e'), date, category, amount:Math.max(300,Math.round(amount)), description});
+  }
+  function incomeForMonth(mo){
+    const [f,t] = monthBounds(y0, m0+mo);
+    return orders.filter(o=>o.status==='completed' && o.date>=f && o.date<=t).reduce((s,o)=>s+o.amount,0);
+  }
+  for(let mo=-8; mo<=0; mo++){
+    const inc = incomeForMonth(mo);
+    if(inc<=0) continue;
+    // Small variable costs scale with any completed work, however little.
+    addExpense(dm(mo,2), 'Химия и расходники', Math.max(300, inc*0.05), 'Средства для уборки, перчатки, тряпки');
+    addExpense(dm(mo,8), 'Транспорт',           Math.max(300, inc*0.035),'Бензин / такси до объектов');
+    // Fixed overhead (payroll, rent, ads) only kicks in once monthly volume is meaningful —
+    // avoids a lone early one-off job getting swallowed by a full month of fixed costs.
+    if(inc >= 15000){
+      addExpense(dm(mo,20), 'Реклама',             inc*0.03, 'Таргет в соцсетях');
+      if(mo%3===0) addExpense(dm(mo,24), 'Инвентарь и техника', inc*0.045, 'Пылесосы, парогенератор, расходники');
+      addExpense(dm(mo,27), 'Аренда/офис', 11000, 'Хранение инвентаря, склад');
+    }
+  }
+  local.expenses = expenses.sort((a,b)=> b.date.localeCompare(a.date));
+}
+
+/* ---------------- render shell ---------------- */
+const FORM_MODAL_TYPES = new Set(['clientForm','orderForm','cleanerForm','expenseForm','day','salaryForm','restoreOrderForm','repeatOrderForm']);
+function render(){
+  // While a form modal is open, skip re-rendering so live updates from other
+  // viewers never overwrite text the user is mid-typing. Underlying state is
+  // still updated by the snapshot handlers; the view catches up once the
+  // modal closes (closeModal() calls render() again).
+  if(state.modal && FORM_MODAL_TYPES.has(state.modal.type)) return;
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="shell">
+      ${renderNavbar()}
+      <div class="page">
+        ${DEMO ? `<div class="demo-banner">${ICONS.info}<span>Демоверсия: примерные данные встроены в страницу. Ваши изменения сохраняются только в этом браузере.</span></div>` : ''}
+        ${isFullyLoaded() ? renderView() : renderLoading()}
+      </div>
+    </div>
+    ${renderMobileNav()}
+  `;
+  renderModal();
+}
+function setView(v){ state.view = v; state.modal=null; render(); }
+
+const NAV_ITEMS = [
+  ['dashboard','dashboard','Дашборд'],
+  ['schedule','calendar','Расписание'],
+  ['clients','clients','Клиенты'],
+  ['cleaners','cleaners','Клинеры'],
+  ['finances','finances','Финансы'],
+];
+function renderNavbar(){
+  return `
+  <div class="navbar">
+    <div class="brand">
+      <div class="brand-mark demo-mark" aria-hidden="true">D</div>
+      <div class="brand-name">demo crm</div>
+    </div>
+    <div class="nav-links">
+      ${NAV_ITEMS.map(([id,icon,label])=>`
+        <button class="nav-item ${state.view===id?'active':''}" onclick="setView('${id}')">${ICONS[icon]}<span>${label}</span></button>
+      `).join('')}
+    </div>
+    <div class="navbar-side">
+      <button class="icon-btn" title="${getEffectiveTheme()==='dark'?'Светлая тема':'Тёмная тема'}" onclick="toggleTheme()">${getEffectiveTheme()==='dark'?ICONS.moon:ICONS.gear}</button>
+
+    </div>
+  </div>`;
+}
+function renderMobileNav(){
+  return `
+  <div class="mobile-nav">
+    ${NAV_ITEMS.map(([id,icon,label])=>`
+      <button class="nav-item ${state.view===id?'active':''}" onclick="setView('${id}')">${ICONS[icon]}<span>${label}</span></button>
+    `).join('')}
+  </div>`;
+}
+
+function renderLoading(){
+  return `<div style="display:flex; align-items:center; justify-content:center; min-height:60vh; color:var(--text-3); font-size:13px; font-weight:600;">Загрузка данных…</div>`;
+}
+function renderView(){
+  switch(state.view){
+    case 'dashboard': return renderDashboard();
+    case 'schedule': return renderSchedule();
+    case 'clients': return renderClients();
+    case 'cleaners': return renderCleanersView();
+    case 'finances': return renderFinances();
+    default: return '';
+  }
+}
+
+/* ---------------- modal plumbing ---------------- */
+function openModal(m){ state.modal = m; renderModal(); }
+function closeModal(){ state.modal = null; render(); }
+function renderModal(){
+  const root = document.getElementById('modalRoot');
+  if(!state.modal){ root.innerHTML=''; return; }
+  let html = '';
+  if(state.modal.type==='clientForm') html = modalClientForm(state.modal.id);
+  else if(state.modal.type==='clientDetail') html = modalClientDetail(state.modal.id);
+  else if(state.modal.type==='orderForm') html = modalOrderForm(state.modal);
+  else if(state.modal.type==='day') html = modalDay(state.modal.date);
+  else if(state.modal.type==='cleanerForm') html = modalCleanerForm(state.modal.id);
+  else if(state.modal.type==='expenseForm') html = modalExpenseForm(state.modal.id);
+  else if(state.modal.type==='salaryForm') html = modalSalaryForm(state.modal);
+  else if(state.modal.type==='restoreOrderForm') html = modalRestoreOrderForm(state.modal);
+  else if(state.modal.type==='repeatOrderForm') html = modalRepeatOrderForm(state.modal);
+  else if(state.modal.type==='noteView') html = modalNoteView(state.modal);
+  else if(state.modal.type==='lightbox') html = modalLightbox(state.modal.src);
+  else if(state.modal.type==='confirmDeleteOrder') html = modalConfirmDeleteOrder(state.modal);
+  else if(state.modal.type==='confirmDeleteCleaner') html = modalConfirmDeleteCleaner(state.modal.id);
+  else if(state.modal.type==='confirmDeleteClient') html = modalConfirmDeleteClient(state.modal.id);
+  root.innerHTML = html;
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && state.modal) closeModal(); });
+
+/* =========================================================================
+   Дашборд
+   ========================================================================= */
+function renderDashboard(){
+  const p = periodBounds(state.dashPeriod, state.dashCustomFrom, state.dashCustomTo);
+  const income = incomeInRange(p.from, p.to);
+  const debt = debtInRange(p.from, p.to);
+  const prevIncome = incomeInRange(p.prevFrom, p.prevTo);
+  const expenses = expensesInRange(p.from, p.to);
+  const prevExpenses = expensesInRange(p.prevFrom, p.prevTo);
+  const profit = income - expenses;
+  const prevProfit = prevIncome - prevExpenses;
+  const newClients = newClientsInRange(p.from, p.to);
+  const prevNewClients = newClientsInRange(p.prevFrom, p.prevTo);
+  const upcoming = upcomingOrders(7);
+  const cancelledOrders = state.orders.filter(o=>o.status==='cancelled').sort((a,b)=> b.date.localeCompare(a.date));
+  const incomeChange = pctChange(income, prevIncome);
+
+  return `
+    <div class="topbar">
+      <div>
+        <h1>Дашборд</h1>
+        <div class="sub">${formatDateWithDow(todayISO())} · сводка по компании</div>
+      </div>
+      <div class="topbar-actions">
+        ${periodPickerHtml(state.dashPeriod, state.dashCustomFrom, state.dashCustomTo, 'dashPeriod', 'dashCustomFrom', 'dashCustomTo')}
+        <button class="btn" onclick="setView('schedule')">${ICONS.calendar}Расписание</button>
+        <button class="btn btn-primary" onclick="openOrderForm()">${ICONS.plus}Новый заказ</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-tile hero">
+        <div class="kpi-top"><span class="kpi-label">Доход ${p.label}</span><span class="kpi-icon on-accent">${ICONS.finances}</span></div>
+        <div class="kpi-row"><span class="kpi-value">${formatMoney(income)}</span>${changePillHtml(incomeChange)}</div>
+        <div class="kpi-note">Пред. период: ${formatMoney(prevIncome)}</div>
+        <div class="kpi-note" style="color:#fff; font-weight:700;">Должники: ${formatMoney(debt)}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-top"><span class="kpi-label">Расходы</span><span class="kpi-icon dark">${ICONS.trash}</span></div>
+        <div class="kpi-row"><span class="kpi-value">${formatMoney(expenses)}</span>${changePillHtml(pctChange(expenses, prevExpenses))}</div>
+        <div class="kpi-note">Пред. период: ${formatMoney(prevExpenses)}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-top"><span class="kpi-label">Чистая прибыль</span><span class="kpi-icon blue">${ICONS.trendUp}</span></div>
+        <div class="kpi-row"><span class="kpi-value ${profit>=0?'pos':'neg'}">${formatMoney(profit)}</span>${changePillHtml(pctChange(profit, prevProfit))}</div>
+        <div class="kpi-note">Пред. период: ${formatMoney(prevProfit)}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-top"><span class="kpi-label">Новых клиентов</span><span class="kpi-icon">${ICONS.clients}</span></div>
+        <div class="kpi-row"><span class="kpi-value">${newClients}</span>${changePillHtml(pctChange(newClients, prevNewClients))}</div>
+        <div class="kpi-note">Пред. период: ${prevNewClients}</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Доходы и расходы</h2><div class="sub">последние 6 месяцев</div></div>
+        </div>
+        ${renderIncomeExpenseChart()}
+      </div>
+      <div class="panel" style="display:flex; flex-direction:column;">
+        <div class="panel-head">
+          <div><h2>Динамика</h2><div class="sub">рост дохода ${p.label}</div></div>
+        </div>
+        ${buildRadialGauge(incomeChange)}
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
+          <div style="background:var(--surface-2); border-radius:var(--radius-m); padding:12px 13px;">
+            <div style="font-size:11px; color:var(--text-3); font-weight:700; text-transform:uppercase;">Заказов выполнено</div>
+            <div class="num" style="font-size:18px; font-weight:700; margin-top:3px;">${completedOrdersInRange(p.from,p.to).length}</div>
+          </div>
+          <div style="background:var(--surface-2); border-radius:var(--radius-m); padding:12px 13px;">
+            <div style="font-size:11px; color:var(--text-3); font-weight:700; text-transform:uppercase;">Средний чек</div>
+            <div class="num" style="font-size:18px; font-weight:700; margin-top:3px;">${formatMoney(avgCheck(p.from,p.to))}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>Ближайшие заказы</h2><div class="sub">на 7 дней вперёд</div></div>
+        <button class="btn btn-sm" onclick="setView('schedule')">Всё расписание</button>
+      </div>
+      <div class="row-list">
+        ${upcoming.length===0 ? `<div class="empty-note">Нет запланированных заказов на ближайшую неделю</div>` :
+          upcoming.slice(0,8).map(o=>renderOrderRow(o)).join('')}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>Отменённые заказы</h2><div class="sub">можно восстановить с новой датой и суммой</div></div>
+      </div>
+      <div class="row-list row-list-scroll">
+        ${cancelledOrders.length===0 ? `<div class="empty-note">Отменённых заказов нет</div>` :
+          cancelledOrders.map(o=>renderCancelledOrderRow(o)).join('')}
+      </div>
+    </div>
+  `;
+}
+function avgCheck(from, to){
+  const list = completedOrdersInRange(from, to).filter(o=>!o.isRange);
+  if(!list.length) return 0;
+  return list.reduce((s,o)=>s+(Number(o.amount)||0),0) / list.length;
+}
+
+function renderOrderRow(o, opts){
+  const cl = clientById(o.clientId);
+  const clickable = !opts || opts.clickable!==false;
+  const dateLine = opts && opts.hideDate ? '' : formatDateWithDow(o.date)+(o.time?', '+o.time:'');
+  return `
+    <div class="row-item" ${clickable?`style="cursor:pointer;" onclick="openOrderForm(null,'${o.id}');"`:''}>
+      <div class="row-avatar">${initials(o.clientName||(cl&&cl.name))}</div>
+      <div class="row-main">
+        <div class="row-title">${esc(o.clientName || (cl&&cl.name) || 'Клиент удалён')}</div>
+        <div class="row-sub">${[o.service?esc(o.service):'', o.area?o.area+' м²':'', dateLine, cleanerNamesLine(o).replace(/^·\s*/,'')].filter(Boolean).join(' · ')}</div>
+      </div>
+      <div class="row-end">
+        <div class="num" style="font-weight:600">${formatOrderAmount(o)}</div>
+        <span class="pill ${statusPillClass(o)}" style="margin-top:3px;">${statusLabel(o)}</span>
+      </div>
+    </div>`;
+}
+function renderCancelledOrderRow(o){
+  const cl = clientById(o.clientId);
+  return `
+    <div class="row-item">
+      <div class="row-avatar">${initials(o.clientName||(cl&&cl.name))}</div>
+      <div class="row-main">
+        <div class="row-title">${esc(o.clientName || (cl&&cl.name) || 'Клиент удалён')}</div>
+        <div class="row-sub">${[o.service?esc(o.service):'', o.area?o.area+' м²':'', 'отменён на '+formatDateWithDow(o.date), cleanerNamesLine(o).replace(/^·\s*/,'')].filter(Boolean).join(' · ')}</div>
+      </div>
+      <div class="row-end" style="display:flex; align-items:center; gap:8px;">
+        <div class="num" style="font-weight:600;">${formatOrderAmount(o)}</div>
+        <button class="btn btn-sm btn-primary" onclick="openRestoreOrderForm('${o.id}')">${ICONS.repeat}Восстановить</button>
+      </div>
+    </div>`;
+}
+function openRestoreOrderForm(orderId){ openModal({type:'restoreOrderForm', orderId}); }
+function modalRestoreOrderForm(m){
+  const o = state.orders.find(x=>x.id===m.orderId);
+  if(!o) return `<div class="modal-overlay" onclick="if(event.target===this) closeModal()"><div class="modal"><div class="empty-note">Заказ не найден</div></div></div>`;
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>Восстановить заказ</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <p style="font-size:12.5px; color:var(--text-3); margin:0 0 14px;">${esc(o.clientName||'Клиент удалён')} · был отменён на ${formatDateLong(o.date)}</p>
+      <form onsubmit="return submitRestoreOrderForm(event,'${o.id}')">
+        <div class="field-row">
+          <div class="field"><label>Новая дата *</label><input type="date" id="rf_date" required value="${todayISO()}"></div>
+          <div class="field"><label>Время</label><input type="time" id="rf_time" value="${o.time||''}"></div>
+        </div>
+        <div class="field"><label>Сумма, ₽ *</label><input type="number" id="rf_amount" min="0" step="1" required value="${o.amount??''}"></div>
+        <div class="form-actions">
+          <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+          <button type="submit" class="btn btn-primary">Восстановить</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+async function submitRestoreOrderForm(ev, orderId){
+  ev.preventDefault();
+  const date = document.getElementById('rf_date').value;
+  const time = document.getElementById('rf_time').value;
+  const amount = Number(document.getElementById('rf_amount').value)||0;
+  if(!date) return false;
+  await updateDocById('orders', orderId, {date, time, amount, status:'scheduled', paid:false});
+  closeModal();
+  toast('Заказ восстановлен');
+  return false;
+}
+function openRepeatOrderForm(orderId){ openModal({type:'repeatOrderForm', orderId}); }
+function modalRepeatOrderForm(m){
+  const o = state.orders.find(x=>x.id===m.orderId);
+  if(!o) return `<div class="modal-overlay" onclick="if(event.target===this) closeModal()"><div class="modal"><div class="empty-note">Заказ не найден</div></div></div>`;
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>Повторить заказ</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <p style="font-size:12.5px; color:var(--text-3); margin:0 0 14px;">${esc(o.clientName||'Клиент удалён')}${o.service?' · '+esc(o.service):''} · ${o.isRange?formatOrderAmount(o):formatMoney(o.amount)}. Всё, кроме даты и времени, копируется из этого заказа.</p>
+      <form onsubmit="return submitRepeatOrderForm(event,'${o.id}')">
+        <div class="field-row">
+          <div class="field"><label>Дата *</label><input type="date" id="rpf_date" required value="${todayISO()}"></div>
+          <div class="field"><label>Время</label><input type="time" id="rpf_time" value="${o.time||''}"></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+          <button type="submit" class="btn btn-primary">Создать заказ</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+async function submitRepeatOrderForm(ev, orderId){
+  ev.preventDefault();
+  const src = state.orders.find(x=>x.id===orderId);
+  if(!src) return false;
+  const date = document.getElementById('rpf_date').value;
+  const time = document.getElementById('rpf_time').value;
+  if(!date) return false;
+  await addDoc('orders', {
+    clientId: src.clientId, clientName: src.clientName,
+    date, time,
+    amount: src.amount ?? 0, isRange: !!src.isRange, amountMin: src.amountMin ?? null, amountMax: src.amountMax ?? null,
+    status: 'scheduled', paid: false,
+    service: src.service || '', serviceId: src.serviceId ?? null, area: src.area ?? null,
+    notes: src.notes || '',
+    cleanerIds: src.cleanerIds || [], cleanerNames: src.cleanerNames || [],
+    seriesId: null, recurrenceType: 'none',
+    createdAt: new Date().toISOString(),
+  });
+  closeModal();
+  toast('Заказ создан');
+  return false;
+}
+function cleanerNamesLine(o){
+  const names = (o.cleanerNames&&o.cleanerNames.length) ? o.cleanerNames : (o.cleanerIds||[]).map(id=>cleanerById(id)?.name).filter(Boolean);
+  return names.length ? '· '+names.join(', ') : '';
+}
+
+/* ---- simple validated grouped bar chart (income vs expense), last 6 months ---- */
+function renderIncomeExpenseChart(){
+  const now = new Date();
+  const months = [];
+  for(let i=5;i>=0;i--){
+    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+    months.push({year:d.getFullYear(), month:d.getMonth()});
+  }
+  const data = months.map(({year,month})=>{
+    const [f,t] = monthBounds(year,month);
+    return { year, month, label: RU_MONTHS_NOM[month].slice(0,3), income: incomeInRange(f,t), expense: expensesInRange(f,t) };
+  });
+  const hi = data.length-1; // highlighted = current month
+  const max = Math.max(1, ...data.map(d=>Math.max(d.income,d.expense)));
+  const W = 560, H = 210, padL = 44, padB = 26, padT = 46, padR = 10;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const groupW = plotW / data.length;
+  const barW = Math.min(22, groupW*0.32);
+  const yFor = v => padT + plotH - (v/max)*plotH;
+  const ticks = 4;
+  let gridSvg = '';
+  for(let i=0;i<=ticks;i++){
+    const v = max*i/ticks;
+    const y = yFor(v);
+    gridSvg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border-soft)" stroke-width="1"/>`;
+    gridSvg += `<text x="${padL-8}" y="${y+3}" font-size="9.5" text-anchor="end" fill="var(--text-3)" font-family="IBM Plex Mono">${formatCompact(v)}</text>`;
+  }
+  let bars = '', tooltip = '', hiCx = 0, hiTop = padT;
+  data.forEach((d,i)=>{
+    const gx = padL + i*groupW;
+    const cx = gx + groupW/2;
+    const x1 = cx - barW - 2, x2 = cx + 2;
+    const yInc = yFor(d.income), yExp = yFor(d.expense);
+    const isHi = i===hi;
+    const incFill = isHi ? 'url(#hatchIncome)' : 'var(--surface-3)';
+    const expFill = isHi ? 'var(--chart-expense)' : 'var(--surface-3)';
+    bars += `<rect x="${x1}" y="${yInc}" width="${barW}" height="${Math.max(0,padT+plotH-yInc)}" rx="4" fill="${incFill}"/>`;
+    bars += `<rect x="${x2}" y="${yExp}" width="${barW}" height="${Math.max(0,padT+plotH-yExp)}" rx="4" fill="${expFill}"/>`;
+    bars += `<text x="${cx}" y="${H-8}" font-size="10.5" text-anchor="middle" fill="${isHi?'var(--text)':'var(--text-2)'}" font-weight="${isHi?800:600}">${d.label}</text>`;
+    if(isHi){ hiCx = cx; hiTop = Math.min(yInc, yExp); }
+  });
+  // floating tooltip card over the current month
+  const hiData = data[hi];
+  const boxW = 148, boxH = 58;
+  const boxX = clamp(hiCx - boxW/2, padL-4, W-padR-boxW+4);
+  const boxY = Math.max(2, hiTop - boxH - 10);
+  tooltip = `
+    <g>
+      <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+      <text x="${boxX+11}" y="${boxY+18}" font-size="10.5" font-weight="700" fill="var(--text)">${RU_MONTHS_NOM[hiData.month]} ${hiData.year}</text>
+      <circle cx="${boxX+13}" cy="${boxY+31}" r="3" fill="var(--chart-income)"/>
+      <text x="${boxX+21}" y="${boxY+34}" font-size="9.5" fill="var(--text-2)">Доход</text>
+      <text x="${boxX+boxW-11}" y="${boxY+34}" font-size="9.5" text-anchor="end" font-weight="700" fill="var(--text)" font-family="IBM Plex Mono">${formatCompact(hiData.income)}</text>
+      <circle cx="${boxX+13}" cy="${boxY+46}" r="3" fill="none" stroke="var(--chart-expense)" stroke-width="1.6"/>
+      <text x="${boxX+21}" y="${boxY+49}" font-size="9.5" fill="var(--text-2)">Расход</text>
+      <text x="${boxX+boxW-11}" y="${boxY+49}" font-size="9.5" text-anchor="end" font-weight="700" fill="var(--text)" font-family="IBM Plex Mono">${formatCompact(hiData.expense)}</text>
+    </g>
+    <line x1="${hiCx}" y1="${boxY+boxH}" x2="${hiCx}" y2="${hiTop-5}" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+    <circle cx="${hiCx}" cy="${hiTop-5}" r="3.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>`;
+  return `
+    <div class="legend">
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--chart-income)"></span>Доход (выполненные)</div>
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--chart-expense)"></span>Расход</div>
+    </div>
+    <div class="chart-scroll">
+      <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Доходы и расходы за последние 6 месяцев">
+        <defs>
+          <pattern id="hatchIncome" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect width="6" height="6" fill="var(--chart-income)"/>
+            <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.4)" stroke-width="2.2"/>
+          </pattern>
+        </defs>
+        ${gridSvg}${bars}${tooltip}
+      </svg>
+    </div>`;
+}
+/* ---- decorative radial "gauge" made of a fan of rounded petals ---- */
+function buildRadialGauge(percent){
+  const hasValue = percent!==null && Number.isFinite(percent);
+  const displayPct = hasValue ? percent : 0;
+  const N = 15;
+  const size = 200, cx = size/2, cy = 152, rOuter = 88, rInner = 52;
+  const cA = cssVar('--accent-strong', '#2545d6');
+  const cB = cssVar('--accent-soft', '#e7ecff');
+  let petals = '';
+  for(let i=0;i<N;i++){
+    const t = i/(N-1);
+    const angleDeg = 180 - t*180;
+    const rad = angleDeg*Math.PI/180;
+    const x1 = cx + rInner*Math.cos(rad), y1 = cy - rInner*Math.sin(rad);
+    const x2 = cx + rOuter*Math.cos(rad), y2 = cy - rOuter*Math.sin(rad);
+    const color = hexInterp(cA, cB, t);
+    petals += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="12" stroke-linecap="round"/>`;
+  }
+  return `
+    <div style="position:relative;">
+      <svg width="${size}" height="168" viewBox="0 0 ${size} 168" style="width:100%; max-width:260px; height:auto; display:block; margin:0 auto;">${petals}</svg>
+      <div style="position:absolute; left:0; right:0; bottom:6px; text-align:center;">
+        <div class="num" style="font-size:25px; font-weight:700; color:var(--text);">${hasValue ? (displayPct>=0?'':'−')+Math.abs(displayPct).toFixed(1)+'%' : '—'}</div>
+        <div style="font-size:11.5px; color:var(--text-3); font-weight:700;">Рост дохода</div>
+      </div>
+    </div>`;
+}
+function formatCompact(n){
+  if(n>=1000000) return (n/1000000).toFixed(1).replace('.0','')+'М';
+  if(n>=1000) return Math.round(n/1000)+'к';
+  return String(Math.round(n));
+}
+
+/* =========================================================================
+   Клиенты
+   ========================================================================= */
+function renderClients(){
+  return `
+    <div class="topbar">
+      <div><h1>Клиенты</h1><div class="sub">База клиентов, история заказов и LTV</div></div>
+      <div class="topbar-actions">
+        <div class="search-box">${ICONS.search}<input type="text" placeholder="Поиск по имени, телефону, адресу" value="${esc(state.clientSearch)}" oninput="filterClients(this.value)"></div>
+        <button class="btn btn-primary" onclick="openClientForm()">${ICONS.plus}Клиент</button>
+      </div>
+    </div>
+    <div id="clientGridWrap">${renderClientGrid()}</div>
+  `;
+}
+function renderClientGrid(){
+  const q = state.clientSearch.trim().toLowerCase();
+  const debtByClient = new Map();
+  for(const o of state.orders){
+    if(!orderIsCompleted(o) || orderIsPaid(o) || o.isRange || !o.clientId) continue;
+    const amount = Number(o.amount)||0;
+    if(amount>0) debtByClient.set(o.clientId, (debtByClient.get(o.clientId)||0)+amount);
+  }
+  const list = state.clients.filter(c=>{
+    if(!q) return true;
+    return (c.name||'').toLowerCase().includes(q) || (c.phone||'').toLowerCase().includes(q) || (c.address||'').toLowerCase().includes(q);
+  }).sort((a,b)=>Number(debtByClient.has(b.id))-Number(debtByClient.has(a.id)));
+  if(list.length===0){
+    return `<div class="panel"><div class="empty-note">${state.clients.length===0?'Клиентов пока нет — добавьте первого.':'Ничего не найдено'}</div></div>`;
+  }
+  return `
+    <div class="client-grid">
+      ${list.map(c=>{
+        const ltv = clientLTV(c.id);
+        const last = clientLastOrder(c.id);
+        const debt = debtByClient.get(c.id)||0;
+        return `
+        <button class="client-card ${debt?'has-debt':''}" onclick="openClientDetail('${c.id}')">
+          <div class="client-card-top">
+            <div class="row-avatar">${initials(c.name)}</div>
+            <div class="row-main">
+              <div class="row-title">${esc(c.name)}</div>
+              <div class="row-sub">${esc(c.address||c.phone||'')}</div>
+            </div>
+          </div>
+          <div class="row-sub">${last ? 'Последний заказ: '+formatDateShort(last.date)+' · '+formatOrderAmount(last) : 'Заказов ещё не было'}</div>
+          <div class="ltv"><span class="ltv-left"><span style="font-size:11px; color:var(--text-3); font-weight:600; text-transform:uppercase;">LTV</span><b>${formatMoney(ltv)}</b></span>${debt ? `<span class="client-debt-badge">Долг: ${formatMoney(debt)}</span>` : ''}</div>
+        </button>`;
+      }).join('')}
+    </div>`;
+}
+/* Update just the grid, not the whole view — re-rendering renderClients() would
+   recreate the <input> and drop keyboard focus after every keystroke. */
+function filterClients(value){
+  state.clientSearch = value;
+  const wrap = document.getElementById('clientGridWrap');
+  if(wrap) wrap.innerHTML = renderClientGrid();
+}
+
+function openClientForm(id){ openModal({type:'clientForm', id: id||null}); }
+function modalClientForm(id){
+  const c = id ? clientById(id) : null;
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>${c?'Изменить клиента':'Новый клиент'}</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <form onsubmit="return submitClientForm(event,${c?`'${c.id}'`:'null'})">
+        <div class="field"><label>Имя клиента / название объекта *</label><input type="text" id="cf_name" required value="${esc(c?.name||'')}" placeholder="Например: Ирина Соколова"></div>
+        <div class="field-row">
+          <div class="field"><label>Телефон</label><input type="tel" id="cf_phone" value="${esc(c?.phone||'')}" placeholder="+7 900 000-00-00"></div>
+          <div class="field"><label>Адрес объекта</label><input type="text" id="cf_address" value="${esc(c?.address||'')}" placeholder="Улица, дом, кв./офис"></div>
+        </div>
+        <div class="field"><label>Заметки</label><textarea id="cf_notes" placeholder="Особенности объекта, домофон, животные и т.д.">${esc(c?.notes||'')}</textarea></div>
+        ${!c ? `<div class="field"><label>Фото объекта</label><input type="file" id="cf_photos" accept="image/*" multiple><div class="hint">Можно добавить позже, в карточке клиента</div></div>` : ''}
+        <div class="form-actions">
+          <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+          <button type="submit" class="btn btn-primary">${c?'Сохранить':'Добавить клиента'}</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+async function submitClientForm(ev, id){
+  ev.preventDefault();
+  const data = {
+    name: document.getElementById('cf_name').value.trim(),
+    phone: document.getElementById('cf_phone').value.trim(),
+    address: document.getElementById('cf_address').value.trim(),
+    notes: document.getElementById('cf_notes').value.trim(),
+  };
+  if(!data.name){ toast('Укажите имя клиента'); return false; }
+  let clientId = id;
+  if(id){
+    await updateDocById('clients', id, data);
+  }else{
+    data.createdAt = todayISO();
+    clientId = await addDoc('clients', data);
+  }
+  const fileInput = document.getElementById('cf_photos');
+  if(fileInput && fileInput.files && fileInput.files.length){
+    toast('Клиент добавлен, загружаю фото…');
+    for(const file of Array.from(fileInput.files).slice(0,6)){
+      try{
+        const dataUrl = await compressImage(file);
+        await addPhoto('clients/'+clientId, {dataUrl, caption:'', addedAt: new Date().toISOString()});
+      }catch(e){ console.error(e); }
+    }
+    if(DEMO) render();
+  }
+  closeModal();
+  toast(id?'Клиент обновлён':'Клиент добавлен');
+  return false;
+}
+
+function openClientDetail(id){ openModal({type:'clientDetail', id}); loadClientPhotos(id); }
+async function loadClientPhotos(id){
+  currentPhotosClientId = id;
+  currentPhotosCache = await getPhotos('clients/'+id);
+  if(state.modal && state.modal.type==='clientDetail' && state.modal.id===id) renderModal();
+}
+function modalClientDetail(id){
+  const c = clientById(id);
+  if(!c) return `<div class="modal-overlay" onclick="if(event.target===this) closeModal()"><div class="modal"><div class="empty-note">Клиент не найден</div></div></div>`;
+  const orders = ordersForClient(id);
+  const ltv = clientLTV(id);
+  const photos = (currentPhotosClientId===id) ? currentPhotosCache : [];
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal wide">
+      <div class="modal-head">
+        <div>
+          <h3>${esc(c.name)}</h3>
+          <div class="sub" style="font-size:12px; color:var(--text-3); margin-top:3px;">${esc(c.phone||'')}${c.phone&&c.address?' · ':''}${esc(c.address||'')}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" onclick="openClientForm('${c.id}')">${ICONS.edit}Изм.</button>
+          <button class="btn btn-sm btn-danger" onclick="confirmDeleteClient('${c.id}')">${ICONS.trash}</button>
+          <button class="modal-close" onclick="closeModal()">${ICONS.x}</button>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item"><div class="k">LTV (по выполненным)</div><div class="v num" style="font-size:16px;">${formatMoney(ltv)}</div></div>
+        <div class="detail-item"><div class="k">Заказов всего</div><div class="v">${orders.length}</div></div>
+      </div>
+      ${c.notes ? `<div class="detail-item" style="margin-bottom:14px;"><div class="k">Заметки</div><div class="v">${esc(c.notes)}</div></div>` : ''}
+
+      <div class="section-title">
+        <span>Фото объекта</span>
+        <label class="btn btn-sm" style="margin:0;">${ICONS.camera}Добавить<input type="file" accept="image/*" multiple style="display:none" onchange="uploadClientPhotos(event,'${c.id}')"></label>
+      </div>
+      <div class="photo-grid">
+        ${photos.map(p=>`
+          <div class="photo-thumb">
+            <img src="${p.dataUrl}" onclick="openLightboxPhoto('${p.id}')">
+            <button class="del" onclick="event.stopPropagation(); removeClientPhoto('${c.id}','${p.id}')" title="Удалить фото">${ICONS.x}</button>
+          </div>`).join('')}
+        ${photos.length===0 ? `<div class="empty-note" style="grid-column:1/-1; padding:10px 4px;">Фото ещё не добавлены</div>` : ''}
+      </div>
+
+      <div class="section-title">
+        <span>История заказов</span>
+        <button class="btn btn-sm btn-primary" onclick="closeModal(); openOrderForm({clientId:'${c.id}'});">${ICONS.plus}Новый заказ</button>
+      </div>
+      ${renderScheduleOrderList(orders, {emptyText:'Заказов ещё не было', repeatable:true})}
+    </div>
+  </div>`;
+}
+async function uploadClientPhotos(ev, clientId){
+  const files = Array.from(ev.target.files||[]).slice(0,6);
+  if(!files.length) return;
+  toast('Загружаю фото…');
+  for(const file of files){
+    try{
+      const dataUrl = await compressImage(file);
+      await addPhoto('clients/'+clientId, {dataUrl, caption:'', addedAt: new Date().toISOString()});
+    }catch(e){ console.error(e); toast('Не удалось загрузить одно из фото'); }
+  }
+  await loadClientPhotos(clientId);
+  toast('Фото добавлены');
+}
+async function removeClientPhoto(clientId, photoId){
+  await deletePhoto('clients/'+clientId, photoId);
+  await loadClientPhotos(clientId);
+}
+function openLightboxPhoto(photoId){
+  const p = currentPhotosCache.find(x=>x.id===photoId);
+  if(p) openModal({type:'lightbox', src:p.dataUrl});
+}
+/* ---- order photos (same photos/ subcollection pattern as clients) ---- */
+async function loadOrderPhotos(orderId){
+  currentPhotosOrderId = orderId;
+  currentOrderPhotosCache = await getPhotos('orders/'+orderId);
+  if(state.modal && state.modal.type==='orderForm' && state.modal.editId===orderId) renderModal();
+}
+async function uploadOrderPhotos(ev, orderId){
+  const files = Array.from(ev.target.files||[]).slice(0,6);
+  if(!files.length) return;
+  toast('Загружаю фото…');
+  for(const file of files){
+    try{
+      const dataUrl = await compressImage(file);
+      await addPhoto('orders/'+orderId, {dataUrl, caption:'', addedAt: new Date().toISOString()});
+    }catch(e){ console.error(e); toast('Не удалось загрузить одно из фото'); }
+  }
+  await loadOrderPhotos(orderId);
+  toast('Фото добавлены');
+}
+async function removeOrderPhoto(orderId, photoId){
+  await deletePhoto('orders/'+orderId, photoId);
+  await loadOrderPhotos(orderId);
+}
+function openLightboxOrderPhoto(photoId){
+  const p = currentOrderPhotosCache.find(x=>x.id===photoId);
+  if(p) openModal({type:'lightbox', src:p.dataUrl});
+}
+/* Attaches whatever the "Фото объекта" file input holds to a freshly created order
+   (called once, right after addDoc, since a new order has no id beforehand). */
+async function uploadNewOrderPhotos(orderId){
+  const fileInput = document.getElementById('of_photos');
+  if(!fileInput || !fileInput.files || !fileInput.files.length) return;
+  for(const file of Array.from(fileInput.files).slice(0,6)){
+    try{
+      const dataUrl = await compressImage(file);
+      await addPhoto('orders/'+orderId, {dataUrl, caption:'', addedAt: new Date().toISOString()});
+    }catch(e){ console.error(e); }
+  }
+}
+function modalLightbox(src){
+  return `<div class="lightbox" onclick="if(event.target===this) closeModal()">
+    <button class="modal-close" onclick="closeModal()">${ICONS.x}</button>
+    <img src="${src}">
+  </div>`;
+}
+
+/* image compression: resize to max 1000px side, JPEG, target < ~220KB */
+function compressImage(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onerror = () => reject(reader.error);
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const maxSide = 1000;
+        let {width, height} = img;
+        if(width>height && width>maxSide){ height = Math.round(height*maxSide/width); width = maxSide; }
+        else if(height>=width && height>maxSide){ width = Math.round(width*maxSide/height); height = maxSide; }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,width,height);
+        ctx.drawImage(img, 0, 0, width, height);
+        let quality = 0.72;
+        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+        let guard = 0;
+        while(dataUrl.length > 230*1024 && quality > 0.3 && guard < 6){
+          quality -= 0.12;
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+          guard++;
+        }
+        resolve(dataUrl);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function confirmDeleteClient(id){
+  openModal({type:'confirmDeleteClient', id});
+}
+function modalConfirmDeleteClient(id){
+  const c = clientById(id);
+  const orderCount = ordersForClient(id).length;
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>Удалить клиента</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <p style="font-size:13.5px; color:var(--text-2); margin:0 0 16px;">Удалить «${esc(c?.name||'')}»? ${orderCount ? `Прошлые заказы (${orderCount}) останутся в истории, но карточки клиента и его фото у них уже не будет.` : ''}</p>
+      <div class="form-actions" style="justify-content:flex-start; border-top:none; padding-top:0;">
+        <button class="btn btn-danger" onclick="doDeleteClient('${id}')">Удалить</button>
+        <button class="btn" onclick="closeModal()">Отмена</button>
+      </div>
+    </div>
+  </div>`;
+}
+async function doDeleteClient(id){
+  const photos = await getPhotos('clients/'+id);
+  for(const p of photos) await deletePhoto('clients/'+id, p.id);
+  await deleteDocById('clients', id);
+  closeModal();
+  toast('Клиент удалён');
+}
+
+/* =========================================================================
+   Расписание / Календарь
+   ========================================================================= */
+function renderScheduleOrderCard(o, opts){
+  opts = opts || {};
+  const cl = clientById(o.clientId);
+  const name = o.clientName || (cl&&cl.name) || 'Клиент удалён';
+  const title = (cl && cl.address) ? cl.address : name;
+  const phone = cl?.phone || '';
+  const telHref = phone ? 'tel:' + phone.replace(/[^\d+]/g,'') : '';
+  const color = serviceColor(o.serviceId);
+  const cancelled = o.status==='cancelled';
+  const metaParts = [];
+  if(o.service) metaParts.push(esc(o.service));
+  if(o.area) metaParts.push(`${o.area} м²`);
+  const metaLine = metaParts.length ? `<div class="sched-card-service">${color?`<span class="service-dot" style="background:${color}"></span>`:''}${metaParts.join(' · ')}</div>` : '';
+  return `
+    <div class="sched-card ${cancelled?'is-cancelled':''}">
+      <div class="sched-card-main">
+        <div class="sched-card-title">${esc(title)} ${o.seriesId?ICONS.repeat:''}</div>
+        <div class="sched-card-datetime">
+          <span class="sched-card-when">${formatDateTimeSched(o.date, o.time)}</span>
+          <span class="pill ${statusPillClass(o)}">${statusLabel(o)}</span>
+        </div>
+        ${metaLine}
+        <div class="sched-card-row2">
+          <div class="sched-card-who">
+            <span class="sched-card-name">${esc(name)}</span>
+            ${phone ? `<a class="sched-card-phone" href="${telHref}">${esc(phone)}</a>` : ''}
+          </div>
+          <span class="sched-card-amount">${formatOrderAmount(o)}</span>
+        </div>
+        ${o.notes ? `<div class="sched-card-notes">${esc(o.notes)}</div>` : ''}
+      </div>
+      <div class="sched-card-actions">
+        <button type="button" class="sched-icon-btn" title="Изменить" onclick="openOrderForm(null,'${o.id}')">${ICONS.edit}</button>
+        ${opts.repeatable ? `<button type="button" class="sched-icon-btn" title="Повторить заказ" onclick="openRepeatOrderForm('${o.id}')">${ICONS.repeat}</button>` : ''}
+        <button type="button" class="sched-icon-btn danger" title="Удалить" onclick="deleteOrderPrompt('${o.id}', ${o.seriesId?`'${o.seriesId}'`:'null'}, '${o.date}')">${ICONS.x}</button>
+      </div>
+    </div>`;
+}
+function renderScheduleTableRow(o, opts){
+  opts = opts || {};
+  const cl = clientById(o.clientId);
+  const name = o.clientName || (cl&&cl.name) || 'Клиент удалён';
+  const title = (cl && cl.address) ? cl.address : name;
+  const phone = cl?.phone || '';
+  const telHref = phone ? 'tel:' + phone.replace(/[^\d+]/g,'') : '';
+  const color = serviceColor(o.serviceId);
+  const cancelled = o.status==='cancelled';
+  return `
+    <tr class="${cancelled?'is-cancelled':''}">
+      <td>${esc(title)} ${o.seriesId?ICONS.repeat:''}</td>
+      <td>${esc(name)}</td>
+      <td>${phone ? `<a href="${telHref}" style="color:inherit;">${esc(phone)}</a>` : '—'}</td>
+      <td><span class="sched-card-when">${formatDateTimeSched(o.date, o.time)}</span> <span class="pill ${statusPillClass(o)}" style="margin-left:6px;">${statusLabel(o)}</span></td>
+      <td>${o.service ? `${color?`<span class="service-dot" style="background:${color}"></span>`:''}${esc(o.service)}` : '—'}</td>
+      <td class="num">${o.area ? o.area+' м²' : '—'}</td>
+      <td class="num" style="font-weight:700;">${formatOrderAmount(o)}</td>
+      <td class="sched-td-notes">${esc(o.notes||'—')}</td>
+      <td style="white-space:nowrap;">
+        <button type="button" class="btn btn-sm" title="Изменить" onclick="openOrderForm(null,'${o.id}')">${ICONS.edit}</button>
+        ${opts.repeatable ? `<button type="button" class="btn btn-sm" title="Повторить заказ" onclick="openRepeatOrderForm('${o.id}')">${ICONS.repeat}</button>` : ''}
+        <button type="button" class="btn btn-sm btn-danger" title="Удалить" onclick="deleteOrderPrompt('${o.id}', ${o.seriesId?`'${o.seriesId}'`:'null'}, '${o.date}')">${ICONS.x}</button>
+      </td>
+    </tr>`;
+}
+function renderScheduleOrderList(orders, opts){
+  opts = opts || {};
+  if(orders.length===0) return `<div class="empty-note">${opts.emptyText||'Заказов нет'}</div>`;
+  return `
+    <div class="sched-order-container">
+      <div class="table-wrap">
+        <table class="sched-table">
+          <thead><tr><th>Адрес</th><th>Клиент</th><th>Телефон</th><th>Дата и время</th><th>Услуга</th><th class="num">Площадь</th><th class="num">Сумма</th><th>Заметки</th><th></th></tr></thead>
+          <tbody>${orders.map(o=>renderScheduleTableRow(o, opts)).join('')}</tbody>
+        </table>
+      </div>
+      <div class="sched-card-list">${orders.map(o=>renderScheduleOrderCard(o, opts)).join('')}</div>
+    </div>`;
+}
+function renderSchedule(){
+  const year = state.calYear, month = state.calMonth;
+  const first = new Date(year, month, 1);
+  const startOffset = (first.getDay()+6)%7; // Monday=0
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const daysInPrevMonth = new Date(year, month, 0).getDate();
+  const cells = [];
+  for(let i=0;i<startOffset;i++) cells.push({d: daysInPrevMonth-startOffset+1+i, muted:true, dateObj:new Date(year, month-1, daysInPrevMonth-startOffset+1+i)});
+  for(let d=1; d<=daysInMonth; d++) cells.push({d, muted:false, dateObj:new Date(year, month, d)});
+  while(cells.length%7!==0 || cells.length<42) cells.push({d: cells.length - startOffset - daysInMonth + 1, muted:true, dateObj:null});
+  // fix trailing muted date objects
+  let nextDay=1;
+  cells.forEach((c,i)=>{ if(i>=startOffset+daysInMonth){ c.dateObj = new Date(year, month+1, nextDay); c.d = nextDay; nextDay++; } });
+
+  const todayStr = todayISO();
+  const todayOrders = ordersOnDate(todayStr);
+
+  return `
+    <div class="topbar">
+      <div><h1>Расписание</h1><div class="sub">Календарь заказов, в т.ч. повторяющихся</div></div>
+      <div class="topbar-actions">
+        <div class="cal-nav">
+          <button class="btn btn-sm" onclick="calShift(-1)">${ICONS.chevronLeft}</button>
+          <div class="label">${RU_MONTHS_NOM[month]} ${year}</div>
+          <button class="btn btn-sm" onclick="calShift(1)">${ICONS.chevronRight}</button>
+        </div>
+        <button class="btn btn-primary" onclick="openOrderForm()">${ICONS.plus}Новый заказ</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="cal-grid" style="margin-bottom:6px;">
+        ${RU_DOW.map(d=>`<div class="cal-dow">${d}</div>`).join('')}
+      </div>
+      <div class="cal-grid">
+        ${cells.map(c=>{
+          if(!c.dateObj) return `<div class="cal-cell muted"></div>`;
+          const ds = toISO(c.dateObj);
+          const dayOrders = ordersOnDate(ds);
+          const isToday = ds===todayStr;
+          return `
+          <button class="cal-cell ${c.muted?'muted':''} ${isToday?'today':''}" onclick="openModal({type:'day', date:'${ds}'})">
+            ${dayNoteFor(ds) ? `<span class="cal-note-badge" title="Есть заметка"></span>` : ''}
+            <div class="cal-daynum">${c.d}</div>
+            <div class="cal-chip-list">
+              ${dayOrders.slice(0,3).map(o=>{
+                const dot = serviceColor(o.serviceId) ? `<span class="service-dot" style="background:${serviceColor(o.serviceId)}"></span>` : '';
+                const addr = clientById(o.clientId)?.address;
+                const label = addr || o.clientName || 'Заказ';
+                const star = o.notes ? `<span class="cal-note-star" title="Есть заметка" onclick="event.stopPropagation(); showOrderNote('${o.id}')">★</span>` : '';
+                return `<div class="cal-chip ${o.status==='completed'?'done':o.status==='cancelled'?'cancel':''}">${dot}<span class="cal-chip-label">${o.time?o.time+' ':''}${esc(label)}</span>${star}</div>`;
+              }).join('')}
+              ${dayOrders.length>3 ? `<div class="cal-more">+${dayOrders.length-3} ещё</div>` : ''}
+            </div>
+            ${dayOrders.length ? `
+            <div class="cal-dot-list">
+              ${dayOrders.slice(0,4).map(o=>{
+                const statusClass = o.status==='completed'?'done':o.status==='cancelled'?'cancel':'';
+                const color = !statusClass ? serviceColor(o.serviceId) : null;
+                return `<span class="cal-dot ${statusClass}"${color?` style="background:${color}"`:''}></span>`;
+              }).join('')}
+              ${dayOrders.length>4 ? `<span class="cal-dot-more">+${dayOrders.length-4}</span>` : ''}
+            </div>` : ''}
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>Заказы на сегодня</h2><div class="sub">${formatDateWithDow(todayStr)}</div></div>
+      </div>
+      ${renderDayNoteBox(todayStr, 'today_note')}
+      ${renderScheduleOrderList(todayOrders, {emptyText:'На сегодня заказов нет'})}
+    </div>
+  `;
+}
+function calShift(delta){
+  let m = state.calMonth + delta, y = state.calYear;
+  if(m<0){ m=11; y--; } if(m>11){ m=0; y++; }
+  state.calMonth = m; state.calYear = y;
+  render();
+}
+function renderDayNoteBox(dateStr, idPrefix){
+  const noteText = dayNoteFor(dateStr);
+  return `
+    <div class="field" style="margin-bottom:16px;">
+      <label>Заметка на этот день</label>
+      <textarea id="${idPrefix}_text" placeholder="Например: ключи у соседей, домофон не работает…" oninput="onDayNoteInput('${idPrefix}')">${esc(noteText)}</textarea>
+      <div class="form-actions" id="${idPrefix}_actions" style="justify-content:flex-end; border-top:none; padding-top:8px; margin-top:0;" hidden>
+        <button type="button" class="btn btn-sm btn-primary" onclick="saveDayNote('${dateStr}','${idPrefix}')">Сохранить заметку</button>
+      </div>
+    </div>`;
+}
+function onDayNoteInput(idPrefix){
+  const actions = document.getElementById(idPrefix+'_actions');
+  if(actions) actions.hidden = false;
+}
+async function saveDayNote(dateStr, idPrefix){
+  const text = document.getElementById(idPrefix+'_text').value.trim();
+  if(text){
+    await setDocById('dayNotes', dateStr, {text, updatedAt:new Date().toISOString()});
+  }else{
+    await deleteDocById('dayNotes', dateStr);
+  }
+  const actions = document.getElementById(idPrefix+'_actions');
+  if(actions) actions.hidden = true;
+  toast('Заметка сохранена');
+}
+function modalDay(dateStr){
+  const orders = ordersOnDate(dateStr);
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>${formatDateWithDow(dateStr)}</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      ${renderDayNoteBox(dateStr, 'day_note')}
+      <div style="margin-bottom:14px;">
+        ${renderScheduleOrderList(orders, {emptyText:'На этот день заказов нет'})}
+      </div>
+      <div class="form-actions" style="justify-content:flex-start; border-top:none; padding-top:0;">
+        <button class="btn btn-primary" onclick="closeModal(); openOrderForm({date:'${dateStr}'});">${ICONS.plus}Заказ на эту дату</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---- order form ---- */
+function openOrderForm(prefill, editId){
+  activeCleanerSet = new Set();
+  if(editId){
+    const o = state.orders.find(x=>x.id===editId);
+    if(o) (o.cleanerIds||[]).forEach(id=>activeCleanerSet.add(id));
+    openModal({type:'orderForm', editId, prefill: o||{}});
+    loadOrderPhotos(editId);
+  }else{
+    if(prefill && prefill.cleanerIds) prefill.cleanerIds.forEach(id=>activeCleanerSet.add(id));
+    currentPhotosOrderId = null; currentOrderPhotosCache = [];
+    openModal({type:'orderForm', editId:null, prefill: prefill||{}});
+  }
+}
+function resolveServiceSelection(serviceText, serviceId){
+  if(serviceId && serviceById(serviceId)) return {selectId: serviceId, customText: ''};
+  if(serviceText){
+    const preset = SERVICE_TYPES.find(s=>s.label===serviceText);
+    if(preset) return {selectId: preset.id, customText: ''};
+    return {selectId: '__custom__', customText: serviceText};
+  }
+  return {selectId: '', customText: ''};
+}
+function repeatLastButtonHtml(clientId){
+  const last = clientId ? clientLastOrder(clientId) : null;
+  if(!last) return '';
+  return `<button type="button" class="btn btn-sm btn-accent-outline" onclick="applyLastOrderToForm('${clientId}')">${ICONS.repeat}Повторить последний заказ</button>`;
+}
+function modalOrderForm(m){
+  const editId = m.editId;
+  const o = editId ? state.orders.find(x=>x.id===editId) : null;
+  const pf = m.prefill||{};
+  const dateVal = o?.date || pf.date || todayISO();
+  const isEdit = !!o;
+  const year = parseISO(dateVal).getFullYear();
+  const prefClient = (!isEdit && pf.clientId) ? clientById(pf.clientId) : null;
+  const svc = resolveServiceSelection(o?.service ?? pf.service ?? '', o?.serviceId ?? pf.serviceId ?? '');
+  const photos = (currentPhotosOrderId===editId) ? currentOrderPhotosCache : [];
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>${isEdit?'Изменить заказ':'Новый заказ'}</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <form onsubmit="return submitOrderForm(event, ${isEdit?`'${o.id}'`:'null'})">
+
+        <div class="field">
+          <label>Клиент *</label>
+          ${isEdit ? `
+            <input type="text" disabled value="${esc(o.clientName)}">
+            <div class="hint">Клиента заказа изменить нельзя — создайте новый заказ, если объект другой</div>
+          ` : `
+            <div style="position:relative;">
+              <input type="text" id="of_client_search" placeholder="Поиск по имени или телефону…" autocomplete="off"
+                value="${esc(prefClient?.name||'')}"
+                oninput="onClientSearchInput(this)" onfocus="onClientSearchInput(this)"
+                onblur="setTimeout(()=>{ const d=document.getElementById('of_client_dropdown'); if(d) d.hidden=true; }, 150)">
+              <div id="of_client_dropdown" class="client-search-dropdown" hidden></div>
+            </div>
+            <div id="of_repeat_last_wrap" style="margin-top:8px;">${repeatLastButtonHtml(prefClient?.id)}</div>
+            <button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="toggleNewClientFields()">${ICONS.plus}Новый клиент</button>
+          `}
+        </div>
+        <input type="hidden" id="of_client" value="${prefClient?prefClient.id:''}">
+        ${!isEdit ? `
+        <div id="of_newClientFields" hidden style="background:var(--surface-2); border-radius:10px; padding:11px 12px 1px; margin:-6px 0 13px;">
+          <div class="field"><label>Имя нового клиента *</label><input type="text" id="of_newName" placeholder="Имя или название объекта"></div>
+          <div class="field-row">
+            <div class="field"><label>Телефон</label><input type="tel" id="of_newPhone"></div>
+            <div class="field"><label>Адрес</label><input type="text" id="of_newAddress"></div>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" style="margin:-6px 0 12px;" onclick="toggleNewClientFields()">Отмена, выбрать существующего</button>
+        </div>
+        ` : ''}
+
+        <div class="field-row">
+          <div class="field"><label>Дата *</label><input type="date" id="of_date" required value="${dateVal}"></div>
+          <div class="field"><label>Время</label><input type="time" id="of_time" value="${o?.time||pf.time||''}"></div>
+        </div>
+        <div class="checkline" style="margin-bottom:12px;">
+          <input type="checkbox" id="of_range_toggle" ${o?.isRange?'checked':''} onchange="onRangeToggle(this)">
+          <label for="of_range_toggle" style="cursor:pointer;">Диапазон цены вместо точной суммы</label>
+        </div>
+        <div class="field-row">
+          <div class="field" id="of_amount_wrap" ${o?.isRange?'hidden':''}>
+            <label>Сумма, ₽ *</label>
+            <input type="number" id="of_amount" min="0" step="1" ${o?.isRange?'':'required'} value="${o?.amount??pf.amount??''}">
+          </div>
+          <div class="field">
+            <label>Статус</label>
+            <select id="of_status">
+              <option value="scheduled-unpaid" ${!o||(orderIsScheduled(o)&&!orderIsPaid(o))?'selected':''}>Запланирован · не оплачен</option>
+              <option value="scheduled-paid" ${o&&orderIsScheduled(o)&&orderIsPaid(o)?'selected':''}>Запланирован · оплачен</option>
+              <option value="completed-unpaid" ${o&&orderIsCompleted(o)&&!orderIsPaid(o)?'selected':''}>Выполнен · не оплачен</option>
+              <option value="completed-paid" ${o&&orderIsCompleted(o)&&orderIsPaid(o)?'selected':''}>Выполнен · оплачен</option>
+              <option value="cancelled" ${o?.status==='cancelled'?'selected':''}>Отменён</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" id="of_range_wrap" ${o?.isRange?'':'hidden'}>
+          <div class="field"><label>Сумма от, ₽</label><input type="number" id="of_amount_min" min="0" step="1" value="${o?.amountMin??''}"></div>
+          <div class="field"><label>Сумма до, ₽</label><input type="number" id="of_amount_max" min="0" step="1" value="${o?.amountMax??''}"></div>
+        </div>
+        ${o?.isRange ? `<div class="hint" style="margin:-6px 0 13px;">Заказ с диапазоном цены не учитывается в доходах и не завершается автоматически, пока цена не будет уточнена</div>` : ''}
+
+        <div class="field">
+          <label>Услуга</label>
+          <select id="of_service_select" onchange="onServiceSelectChange(this)">
+            <option value="">— выберите услугу —</option>
+            ${SERVICE_TYPES.map(s=>`<option value="${s.id}" ${svc.selectId===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}
+            <option value="__custom__" ${svc.selectId==='__custom__'?'selected':''}>Заполнить вручную</option>
+          </select>
+        </div>
+        <div class="field" id="of_service_custom_wrap" ${svc.selectId==='__custom__'?'':'hidden'}>
+          <label>Название услуги</label>
+          <input type="text" id="of_service_custom" placeholder="Введите услугу" value="${esc(svc.customText)}">
+        </div>
+
+        <div class="field"><label>Площадь, м²</label><input type="number" id="of_area" min="0" step="1" value="${o?.area ?? pf.area ?? ''}"></div>
+
+        <div class="field">
+          <label>Клинеры на заказе</label>
+          <div class="chip-select" id="of_cleaners">
+            ${state.cleaners.length===0 ? `<div class="hint">Сначала добавьте клинеров во вкладке «Клинеры»</div>` :
+              state.cleaners.map(k=>`
+              <button type="button" class="chip-toggle ${activeCleanerSet.has(k.id)?'on':''}" data-cleaner="${k.id}" onclick="toggleOrderCleaner('${k.id}', this)">
+                <span class="cleaner-dot" style="background:${k.color}"></span>${esc(k.name)}
+              </button>`).join('')}
+          </div>
+        </div>
+
+        <div class="field"><label>Заметки</label><textarea id="of_notes" placeholder="Комментарий к заказу">${esc(o?.notes||'')}</textarea></div>
+
+        <div class="field">
+          <label>Фото объекта</label>
+          ${isEdit ? `
+            <div class="photo-grid" style="margin-bottom:6px;">
+              ${photos.map(p=>`
+                <div class="photo-thumb">
+                  <img src="${p.dataUrl}" onclick="openLightboxOrderPhoto('${p.id}')">
+                  <button class="del" type="button" onclick="event.stopPropagation(); removeOrderPhoto('${o.id}','${p.id}')" title="Удалить фото">${ICONS.x}</button>
+                </div>`).join('')}
+            </div>
+            <label class="btn btn-sm" style="margin:0;">${ICONS.camera}Добавить фото<input type="file" accept="image/*" multiple style="display:none" onchange="uploadOrderPhotos(event,'${o.id}')"></label>
+          ` : `
+            <input type="file" id="of_photos" accept="image/*" multiple>
+            <div class="hint">Можно выбрать несколько фото сразу</div>
+          `}
+        </div>
+
+        ${!isEdit ? `
+        <div class="field">
+          <label>Повтор заказа</label>
+          <select id="of_recurrence" onchange="onRecurrenceChange(this)">
+            <option value="none">Не повторять</option>
+            <option value="weekly">Раз в неделю</option>
+            <option value="biweekly">Раз в 2 недели</option>
+            <option value="every4weeks">Раз в 4 недели</option>
+            <option value="monthly">Раз в месяц (то же число)</option>
+          </select>
+        </div>
+        <div class="field-row" id="of_untilWrap" hidden>
+          <div class="field"><label>Повторять до</label><input type="date" id="of_until" value="${year}-12-31"></div>
+          <div class="field" style="justify-content:flex-end;"><div class="hint" style="padding-top:20px;">Будут созданы отдельные заказы на каждую дату — их можно менять и отменять по одному</div></div>
+        </div>
+        ` : (o.seriesId ? `<div class="hint" style="margin:-6px 0 13px; display:flex; align-items:center; gap:6px;">${ICONS.repeat} Часть повторяющейся серии (${recurrenceLabel(o.recurrenceType)})</div>` : '')}
+
+        ${isEdit ? `<div class="form-error" id="of_error" hidden></div>` : `<div class="form-error" id="of_error" hidden></div>`}
+
+        <div class="form-actions" style="justify-content:space-between;">
+          <div>
+            ${isEdit ? `
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteOrderPrompt('${o.id}', ${o.seriesId?`'${o.seriesId}'`:'null'}, '${o.date}')">${ICONS.trash}Удалить</button>
+            ` : ''}
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+            <button type="submit" class="btn btn-primary">${isEdit?'Сохранить':'Создать заказ'}</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+function toggleOrderCleaner(id, btn){
+  if(activeCleanerSet.has(id)) activeCleanerSet.delete(id); else activeCleanerSet.add(id);
+  btn.classList.toggle('on');
+}
+function onClientSearchInput(input){
+  const dropdown = document.getElementById('of_client_dropdown');
+  if(!dropdown) return;
+  document.getElementById('of_client').value = '';
+  updateRepeatLastButton('');
+  const q = input.value.trim().toLowerCase();
+  if(!q){ dropdown.hidden = true; dropdown.innerHTML = ''; return; }
+  const matches = state.clients.filter(c =>
+    (c.name||'').toLowerCase().includes(q) || (c.phone||'').toLowerCase().includes(q)
+  ).slice(0, 8);
+  dropdown.innerHTML = matches.length ? matches.map(c=>`
+    <button type="button" class="client-search-item" onmousedown="selectClientFromSearch('${c.id}')">
+      <b>${esc(c.name)}</b>${c.phone?` <span style="color:var(--text-3); font-weight:400;">· ${esc(c.phone)}</span>`:''}
+    </button>`).join('') : `<div class="client-search-empty">Ничего не найдено — нажмите «Новый клиент»</div>`;
+  dropdown.hidden = false;
+}
+function selectClientFromSearch(id){
+  const c = clientById(id);
+  if(!c) return;
+  document.getElementById('of_client').value = id;
+  document.getElementById('of_client_search').value = c.name;
+  const dropdown = document.getElementById('of_client_dropdown');
+  dropdown.hidden = true; dropdown.innerHTML = '';
+  updateRepeatLastButton(id);
+}
+function toggleNewClientFields(){
+  const wrap = document.getElementById('of_newClientFields');
+  const willShow = wrap.hidden;
+  wrap.hidden = !willShow;
+  const hidden = document.getElementById('of_client');
+  if(willShow){
+    hidden.value = '__new__';
+    document.getElementById('of_client_search').value = '';
+    const dropdown = document.getElementById('of_client_dropdown');
+    if(dropdown){ dropdown.hidden = true; dropdown.innerHTML = ''; }
+    updateRepeatLastButton('');
+  }else if(hidden.value === '__new__'){
+    hidden.value = '';
+  }
+}
+function updateRepeatLastButton(clientId){
+  const wrap = document.getElementById('of_repeat_last_wrap');
+  if(wrap) wrap.innerHTML = repeatLastButtonHtml(clientId);
+}
+/* Fills the still-open "new order" form from the client's last (non-cancelled)
+   order — everything except the date field, which the user is expected to change. */
+function applyLastOrderToForm(clientId){
+  const last = clientLastOrder(clientId);
+  if(!last) return;
+  if(last.time) document.getElementById('of_time').value = last.time;
+
+  const rangeToggle = document.getElementById('of_range_toggle');
+  rangeToggle.checked = !!last.isRange;
+  onRangeToggle(rangeToggle);
+  if(last.isRange){
+    document.getElementById('of_amount_min').value = last.amountMin ?? '';
+    document.getElementById('of_amount_max').value = last.amountMax ?? '';
+  }else{
+    document.getElementById('of_amount').value = last.amount ?? '';
+  }
+
+  const svc = resolveServiceSelection(last.service||'', last.serviceId||'');
+  const serviceSelect = document.getElementById('of_service_select');
+  serviceSelect.value = svc.selectId;
+  onServiceSelectChange(serviceSelect);
+  if(svc.selectId==='__custom__') document.getElementById('of_service_custom').value = svc.customText;
+
+  document.getElementById('of_area').value = last.area ?? '';
+  document.getElementById('of_notes').value = last.notes || '';
+
+  activeCleanerSet = new Set(last.cleanerIds||[]);
+  document.querySelectorAll('#of_cleaners .chip-toggle').forEach(btn=>{
+    btn.classList.toggle('on', activeCleanerSet.has(btn.getAttribute('data-cleaner')));
+  });
+
+  toast('Заполнено по последнему заказу — проверьте дату');
+}
+function onServiceSelectChange(sel){
+  document.getElementById('of_service_custom_wrap').hidden = sel.value !== '__custom__';
+}
+function onRangeToggle(cb){
+  document.getElementById('of_amount_wrap').hidden = cb.checked;
+  document.getElementById('of_amount').required = !cb.checked;
+  document.getElementById('of_range_wrap').hidden = !cb.checked;
+}
+function onRecurrenceChange(sel){
+  document.getElementById('of_untilWrap').hidden = sel.value === 'none';
+}
+async function submitOrderForm(ev, editId){
+  ev.preventDefault();
+  const errEl = document.getElementById('of_error');
+  errEl.hidden = true;
+  const date = document.getElementById('of_date').value;
+  const time = document.getElementById('of_time').value;
+  const statusChoice = document.getElementById('of_status').value;
+  const status = statusChoice==='cancelled' ? 'cancelled' : statusChoice.split('-')[0];
+  const paid = statusChoice.endsWith('-paid');
+  const isRange = !!document.getElementById('of_range_toggle')?.checked;
+  let amount = 0, amountMin = null, amountMax = null;
+  if(isRange){
+    amountMin = Number(document.getElementById('of_amount_min').value)||0;
+    amountMax = Number(document.getElementById('of_amount_max').value)||0;
+    if(!amountMin || !amountMax){ errEl.textContent='Укажите обе границы диапазона цены'; errEl.hidden=false; return false; }
+    if(amountMin > amountMax){ errEl.textContent='«Сумма от» не может быть больше «до»'; errEl.hidden=false; return false; }
+  }else{
+    amount = Number(document.getElementById('of_amount').value)||0;
+  }
+  const serviceSelectVal = document.getElementById('of_service_select').value;
+  let serviceId = null, service = '';
+  if(serviceSelectVal === '__custom__'){
+    service = document.getElementById('of_service_custom').value.trim();
+  }else if(serviceSelectVal){
+    serviceId = serviceSelectVal;
+    service = serviceById(serviceId)?.label || '';
+  }
+  const areaRaw = document.getElementById('of_area').value;
+  const area = areaRaw === '' ? null : Number(areaRaw)||0;
+  const notes = document.getElementById('of_notes').value.trim();
+  const cleanerIds = Array.from(activeCleanerSet);
+  const cleanerNames = cleanerIds.map(id=>cleanerById(id)?.name).filter(Boolean);
+
+  if(!date){ errEl.textContent='Укажите дату заказа'; errEl.hidden=false; return false; }
+
+  if(editId){
+    await updateDocById('orders', editId, {date, time, amount, isRange, amountMin, amountMax, status, paid, service, serviceId, area, notes, cleanerIds, cleanerNames});
+    closeModal();
+    toast('Заказ обновлён');
+    return false;
+  }
+
+  // resolve client
+  let clientId = document.getElementById('of_client').value;
+  let clientName = '';
+  if(clientId === '__new__'){
+    const name = document.getElementById('of_newName').value.trim();
+    if(!name){ errEl.textContent='Укажите имя нового клиента'; errEl.hidden=false; return false; }
+    clientId = await addDoc('clients', {
+      name, phone: document.getElementById('of_newPhone').value.trim(),
+      address: document.getElementById('of_newAddress').value.trim(), notes:'', createdAt: todayISO(),
+    });
+    clientName = name;
+  }else if(clientId){
+    const c = clientById(clientId);
+    clientName = c ? c.name : '';
+  }else{
+    errEl.textContent = 'Выберите клиента или создайте нового';
+    errEl.hidden = false;
+    return false;
+  }
+
+  const recurrence = document.getElementById('of_recurrence')?.value || 'none';
+  const base = { clientId, clientName, time, amount, isRange, amountMin, amountMax, status, paid, service, serviceId, area, notes, cleanerIds, cleanerNames };
+
+  if(recurrence === 'none'){
+    const newId = await addDoc('orders', { ...base, date, seriesId:null, recurrenceType:'none', createdAt:new Date().toISOString() });
+    await uploadNewOrderPhotos(newId);
+  }else{
+    const until = document.getElementById('of_until').value || `${parseISO(date).getFullYear()}-12-31`;
+    const seriesId = uid('series');
+    const dates = [date];
+    let cur = date, guard=0;
+    while(guard<150){
+      cur = addInterval(cur, recurrence);
+      if(cur>until) break;
+      dates.push(cur);
+      guard++;
+    }
+    let firstId = null;
+    for(const d of dates){
+      const id = await addDoc('orders', { ...base, date:d, seriesId, recurrenceType:recurrence, createdAt:new Date().toISOString() });
+      if(!firstId) firstId = id;
+    }
+    if(firstId) await uploadNewOrderPhotos(firstId);
+    toast(`Создано заказов: ${dates.length}`);
+    closeModal();
+    return false;
+  }
+  closeModal();
+  toast('Заказ создан');
+  return false;
+}
+function deleteOrderPrompt(orderId, seriesId, date){
+  openModal({type:'confirmDeleteOrder', orderId, seriesId, date});
+}
+function modalConfirmDeleteOrder(m){
+  const {orderId, seriesId, date} = m;
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>Удалить заказ</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <p style="font-size:13.5px; color:var(--text-2); margin:0 0 16px;">Заказ на ${formatDateLong(date)}. ${seriesId?'Это часть повторяющейся серии.':''}</p>
+      <div class="form-actions" style="justify-content:flex-start; border-top:none; padding-top:0; flex-wrap:wrap;">
+        <button class="btn btn-danger" onclick="doDeleteOrder('${orderId}')">Удалить только эту дату</button>
+        ${seriesId ? `<button class="btn btn-danger" onclick="doDeleteSeries('${seriesId}','${date}')">Удалить эту и все следующие</button>` : ''}
+        <button class="btn" onclick="closeModal()">Отмена</button>
+      </div>
+    </div>
+  </div>`;
+}
+async function doDeleteOrder(orderId){
+  const photos = await getPhotos('orders/'+orderId);
+  for(const p of photos) await deletePhoto('orders/'+orderId, p.id);
+  for(const e of state.expenses.filter(e=>e.orderId===orderId)) await deleteDocById('expenses', e.id);
+  await deleteDocById('orders', orderId);
+  closeModal();
+  toast('Заказ удалён');
+}
+async function doDeleteSeries(seriesId, fromDate){
+  const toDelete = state.orders.filter(o=>o.seriesId===seriesId && o.date>=fromDate);
+  for(const o of toDelete){
+    const photos = await getPhotos('orders/'+o.id);
+    for(const p of photos) await deletePhoto('orders/'+o.id, p.id);
+    for(const e of state.expenses.filter(e=>e.orderId===o.id)) await deleteDocById('expenses', e.id);
+    await deleteDocById('orders', o.id);
+  }
+  closeModal();
+  toast(`Удалено заказов: ${toDelete.length}`);
+}
+
+/* =========================================================================
+   Клинеры
+   ========================================================================= */
+function renderCleanersView(){
+  return `
+    <div class="topbar">
+      <div><h1>Клинеры</h1><div class="sub">Сотрудники, которых можно назначать на заказы</div></div>
+      <div class="topbar-actions"><button class="btn btn-primary" onclick="openCleanerForm()">${ICONS.plus}Клинер</button></div>
+    </div>
+    <div class="panel">
+      <div class="row-list">
+        ${state.cleaners.length===0 ? `<div class="empty-note">Клинеров пока нет — добавьте первого сотрудника</div>` :
+          state.cleaners.map(k=>{
+            const activeOrders = state.orders.filter(o=>(o.cleanerIds||[]).includes(k.id) && o.status==='completed').length;
+            return `
+            <div class="row-item">
+              <div class="row-avatar" style="background:${k.color}22; color:${k.color};">${initials(k.name)}</div>
+              <div class="row-main">
+                <div class="row-title">${esc(k.name)} ${k.active===false?'<span class=\"pill pill-neutral\">неактивен</span>':''}</div>
+                <div class="row-sub">${esc(k.phone||'—')} · выполнено заказов: ${activeOrders}</div>
+              </div>
+              <div class="row-end" style="display:flex; gap:6px;">
+                <button class="btn btn-sm" onclick="openCleanerForm('${k.id}')">${ICONS.edit}</button>
+                <button class="btn btn-sm btn-danger" onclick="confirmDeleteCleaner('${k.id}')">${ICONS.trash}</button>
+              </div>
+            </div>`;
+          }).join('')}
+      </div>
+    </div>
+  `;
+}
+function openCleanerForm(id){ openModal({type:'cleanerForm', id: id||null}); }
+function modalCleanerForm(id){
+  const k = id ? cleanerById(id) : null;
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>${k?'Изменить клинера':'Новый клинер'}</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <form onsubmit="return submitCleanerForm(event,${k?`'${k.id}'`:'null'})">
+        <div class="field"><label>Имя *</label><input type="text" id="kf_name" required value="${esc(k?.name||'')}"></div>
+        <div class="field"><label>Телефон</label><input type="tel" id="kf_phone" value="${esc(k?.phone||'')}"></div>
+        <div class="field">
+          <label>Цвет в календаре</label>
+          <div class="chip-select" id="kf_colors">
+            ${CLEANER_COLORS.map(c=>`<button type="button" class="chip-toggle ${((k?.color||CLEANER_COLORS[0])===c)?'on':''}" data-color="${c}" style="padding:5px 10px;" onclick="selectCleanerColor('${c}', this)"><span class="cleaner-dot" style="background:${c}"></span></button>`).join('')}
+          </div>
+          <input type="hidden" id="kf_color" value="${k?.color||CLEANER_COLORS[0]}">
+        </div>
+        ${k ? `<div class="checkline" style="margin-bottom:14px;"><input type="checkbox" id="kf_active" ${k.active!==false?'checked':''}><label for="kf_active" style="margin:0;">Активен (доступен для назначения)</label></div>` : ''}
+        <div class="form-actions">
+          <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+          <button type="submit" class="btn btn-primary">${k?'Сохранить':'Добавить'}</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+function selectCleanerColor(color, btn){
+  document.getElementById('kf_color').value = color;
+  btn.parentElement.querySelectorAll('.chip-toggle').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+async function submitCleanerForm(ev, id){
+  ev.preventDefault();
+  const data = {
+    name: document.getElementById('kf_name').value.trim(),
+    phone: document.getElementById('kf_phone').value.trim(),
+    color: document.getElementById('kf_color').value,
+  };
+  if(!data.name){ toast('Укажите имя клинера'); return false; }
+  if(id){
+    data.active = document.getElementById('kf_active').checked;
+    await updateDocById('cleaners', id, data);
+  }else{
+    data.active = true;
+    await addDoc('cleaners', data);
+  }
+  closeModal();
+  toast(id?'Клинер обновлён':'Клинер добавлен');
+  return false;
+}
+function confirmDeleteCleaner(id){
+  openModal({type:'confirmDeleteCleaner', id});
+}
+function modalConfirmDeleteCleaner(id){
+  const k = cleanerById(id);
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>Удалить клинера</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <p style="font-size:13.5px; color:var(--text-2); margin:0 0 16px;">Удалить «${esc(k?.name||'')}»? В прошлых заказах имя останется в истории.</p>
+      <div class="form-actions" style="justify-content:flex-start; border-top:none; padding-top:0;">
+        <button class="btn btn-danger" onclick="doDeleteCleaner('${id}')">Удалить</button>
+        <button class="btn" onclick="closeModal()">Отмена</button>
+      </div>
+    </div>
+  </div>`;
+}
+async function doDeleteCleaner(id){
+  await deleteDocById('cleaners', id);
+  closeModal();
+  toast('Клинер удалён');
+}
+
+/* =========================================================================
+   Финансы
+   ========================================================================= */
+function renderFinances(){
+  const p = periodBounds(state.financePeriod, state.financeCustomFrom, state.financeCustomTo);
+  const singleMonth = singleCalendarMonth(p.from, p.to);
+  ensureSalaryExpensesSynced(); // fire-and-forget; no-op once amounts already match — always per calendar month, not tied to the period shown here
+  const totalIncome = incomeInRange(p.from, p.to);
+  const totalDebt = debtInRange(p.from, p.to);
+  const totalExpense = expensesInRange(p.from, p.to);
+  const prevIncome = incomeInRange(p.prevFrom, p.prevTo);
+  const prevExpense = expensesInRange(p.prevFrom, p.prevTo);
+  const profit = totalIncome - totalExpense, prevProfit = prevIncome - prevExpense;
+
+  // Monthly breakdown for whichever calendar months the selected period touches,
+  // clipped to the period's actual boundaries at the edges.
+  const months = monthsInRange(p.from, p.to);
+  const rows = months.map(({year,month})=>{
+    const [mf,mt] = monthBounds(year,month);
+    const f = mf < p.from ? p.from : mf, t = mt > p.to ? p.to : mt;
+    return {year, month, inc: incomeInRange(f,t), exp: expensesInRange(f,t)};
+  });
+
+  const incomeItems = state.orders
+    .filter(o=>orderIsCompleted(o) && !o.isRange && o.date>=p.from && o.date<=p.to)
+    .sort((a,b)=> b.date.localeCompare(a.date));
+  const paidIncomeCount = incomeItems.filter(orderIsPaid).length;
+  const expenseItems = state.expenses
+    .filter(e=>e.date>=p.from && e.date<=p.to)
+    .sort((a,b)=> b.date.localeCompare(a.date));
+
+  return `
+    <div class="topbar">
+      <div><h1>Финансы</h1><div class="sub">Доходы по заказам, расходы вручную, чистая прибыль</div></div>
+      <div class="topbar-actions">
+        ${periodPickerHtml(state.financePeriod, state.financeCustomFrom, state.financeCustomTo, 'financePeriod', 'financeCustomFrom', 'financeCustomTo')}
+        <button class="btn btn-primary" onclick="openExpenseForm()">${ICONS.plus}Расход</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-label">Доход ${p.label}</div>
+        <div class="kpi-row"><span class="kpi-value pos">${formatMoney(totalIncome)}</span>${changePillHtml(pctChange(totalIncome, prevIncome))}</div>
+        <div class="kpi-note">Пред. период: ${formatMoney(prevIncome)}</div>
+        <div class="kpi-note" style="color:var(--status-pending-fg); font-weight:700;">Должники: ${formatMoney(totalDebt)}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Расход ${p.label}</div>
+        <div class="kpi-row"><span class="kpi-value">${formatMoney(totalExpense)}</span>${changePillHtml(pctChange(totalExpense, prevExpense))}</div>
+        <div class="kpi-note">Пред. период: ${formatMoney(prevExpense)}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Чистая прибыль ${p.label}</div>
+        <div class="kpi-row"><span class="kpi-value ${profit>=0?'pos':'neg'}">${formatMoney(profit)}</span>${changePillHtml(pctChange(profit, prevProfit))}</div>
+        <div class="kpi-note">Пред. период: ${formatMoney(prevProfit)}</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div><h2>По месяцам</h2><div class="sub">Месяцы, затронутые выбранным периодом</div></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Месяц</th><th class="num">Доход</th><th class="num">Расход</th><th class="num">Прибыль</th></tr></thead>
+          <tbody>
+            ${rows.map(r=>`
+              <tr>
+                <td>${RU_MONTHS_NOM[r.month]}${months.length>0 && (rows[0].year!==rows[rows.length-1].year) ? ' '+r.year : ''}</td>
+                <td class="num" style="color:var(--status-good-fg);">${formatMoney(r.inc)}</td>
+                <td class="num">${formatMoney(r.exp)}</td>
+                <td class="num" style="font-weight:700; color:${r.inc-r.exp>=0?'var(--status-good-fg)':'var(--status-bad-fg)'}">${formatMoney(r.inc-r.exp)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>Зарплаты клинеров</h2><div class="sub">40% от суммы заказа, поровну между клинерами на заказе, ${p.label}. В скобках — число выполненных заказов за период${singleMonth?'':'. Редактирование доступно только для периода в один календарный месяц'}</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Клинер</th><th class="num">Авто (40%)</th><th class="num">К выплате</th><th></th></tr></thead>
+          <tbody>
+            ${state.cleaners.length===0 ? `<tr><td colspan="4" class="empty-note">Клинеров пока нет — добавьте во вкладке «Клинеры»</td></tr>` :
+              state.cleaners.map(k=>{
+                const auto = cleanerAutoSalaryForPeriod(k.id, p.from, p.to);
+                const override = singleMonth ? salaryOverrideFor(k.id, singleMonth.from, singleMonth.to) : null;
+                const final = cleanerSalaryForPeriod(k.id, p.from, p.to);
+                const orderCount = cleanerOrderCount(k.id, p.from, p.to);
+                return `
+                <tr>
+                  <td><span class="cleaner-chip"><span class="cleaner-dot" style="background:${k.color}"></span>${esc(k.name)} <span style="color:var(--text-3); font-weight:500;">(${orderCount})</span></span></td>
+                  <td class="num">${formatMoney(auto)}</td>
+                  <td class="num" style="font-weight:700;">${formatMoney(final)}${override?` <span class="pill pill-neutral" style="margin-left:6px;">изменено</span>`:''}</td>
+                  <td style="text-align:right;">${singleMonth ? `<button class="btn btn-sm" onclick="openSalaryForm('${k.id}','${singleMonth.from}','${singleMonth.to}')">${ICONS.edit}</button>` : ''}</td>
+                </tr>`;
+              }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-col-even">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Доходы</h2><div class="sub">Оплачено: ${paidIncomeCount} · Долгов: ${incomeItems.length-paidIncomeCount} ${p.label}</div></div>
+        </div>
+        <div class="row-list row-list-scroll">
+          ${incomeItems.length===0 ? `<div class="empty-note">За выбранный период выполненных заказов пока нет</div>` :
+            incomeItems.map(o=>`
+              <div class="row-item">
+                <div class="row-avatar" style="background:var(--status-${orderIsPaid(o)?'good':'pending'}-bg); color:var(--status-${orderIsPaid(o)?'good':'pending'}-fg); font-size:11px;">${formatDateShort(o.date)}</div>
+                <div class="row-main">
+                  <div class="row-title">${esc(o.clientName||'Клиент удалён')}</div>
+                  <div class="row-sub">${esc((o.cleanerNames||[]).join(', ')||'Без клинера')}${orderIsPaid(o)?'':' · Долг'}</div>
+                </div>
+                <div class="row-end" style="display:flex; align-items:center; gap:8px;">
+                  <div class="num" style="font-weight:600; color:var(--status-${orderIsPaid(o)?'good':'pending'}-fg);">${orderIsPaid(o)?'+':''}${formatOrderAmount(o)}</div>
+                </div>
+              </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Расходы</h2><div class="sub">${expenseItems.length} записей ${p.label}</div></div>
+        </div>
+        <div class="row-list row-list-scroll">
+          ${expenseItems.length===0 ? `<div class="empty-note">За выбранный период расходов пока не внесено</div>` :
+            expenseItems.map(e=>`
+            <div class="row-item">
+              <div class="row-avatar" style="background:var(--status-pending-bg); color:var(--status-pending-fg); font-size:11px;">${formatDateShort(e.date)}</div>
+              <div class="row-main">
+                <div class="row-title">${esc(e.category)} ${e.auto?`<span class="pill pill-neutral">авто</span>`:''}</div>
+                <div class="row-sub">${esc(e.description||'')}</div>
+              </div>
+              <div class="row-end" style="display:flex; align-items:center; gap:8px;">
+                <div class="num" style="font-weight:600;">-${formatMoney(e.amount)}</div>
+                ${e.orderId
+                  ? `<button class="btn btn-sm" title="Открыть заказ" onclick="openOrderForm(null,'${e.orderId}')">${ICONS.edit}</button>`
+                  : e.auto
+                  ? `<button class="btn btn-sm" title="Изменить в зарплатах" onclick="openSalaryForm('${e.cleanerId}','${e.salaryFrom}','${e.salaryTo}')">${ICONS.edit}</button>`
+                  : `<button class="btn btn-sm" onclick="openExpenseForm('${e.id}')">${ICONS.edit}</button>
+                     <button class="btn btn-sm btn-danger" onclick="doDeleteExpense('${e.id}')">${ICONS.trash}</button>`}
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function openExpenseForm(id){ openModal({type:'expenseForm', id: id||null}); }
+function modalExpenseForm(id){
+  const e = id ? state.expenses.find(x=>x.id===id) : null;
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>${e?'Изменить расход':'Новый расход'}</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <form onsubmit="return submitExpenseForm(event,${e?`'${e.id}'`:'null'})">
+        <div class="field-row">
+          <div class="field"><label>Дата *</label><input type="date" id="ef_date" required value="${e?.date||todayISO()}"></div>
+          <div class="field"><label>Сумма, ₽ *</label><input type="number" id="ef_amount" min="0" step="1" required value="${e?.amount??''}"></div>
+        </div>
+        <div class="field"><label>Категория</label>
+          <select id="ef_category">
+            ${EXPENSE_CATEGORIES.map(c=>`<option ${e?.category===c?'selected':''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Комментарий</label><textarea id="ef_desc" placeholder="Например: закупка химии в Леруа">${esc(e?.description||'')}</textarea></div>
+        <div class="form-actions">
+          <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+          <button type="submit" class="btn btn-primary">${e?'Сохранить':'Добавить'}</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+async function submitExpenseForm(ev, id){
+  ev.preventDefault();
+  const data = {
+    date: document.getElementById('ef_date').value,
+    amount: Number(document.getElementById('ef_amount').value)||0,
+    category: document.getElementById('ef_category').value,
+    description: document.getElementById('ef_desc').value.trim(),
+  };
+  if(!data.date){ toast('Укажите дату'); return false; }
+  if(id) await updateDocById('expenses', id, data);
+  else await addDoc('expenses', data);
+  closeModal();
+  toast(id?'Расход обновлён':'Расход добавлен');
+  return false;
+}
+function openSalaryForm(cleanerId, from, to){ openModal({type:'salaryForm', cleanerId, from, to}); }
+function modalSalaryForm(m){
+  const {cleanerId, from, to} = m;
+  const k = cleanerById(cleanerId);
+  const auto = cleanerAutoSalary(cleanerId, from, to);
+  const override = salaryOverrideFor(cleanerId, from, to);
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head"><h3>Зарплата — ${esc(k?.name||'')}</h3><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+      <p style="font-size:12.5px; color:var(--text-3); margin:0 0 14px;">Период: ${formatDateShort(from)} — ${formatDateShort(to)}. Авто-расчёт (40% от заказов, поровну между клинерами): <b class="num">${formatMoney(auto)}</b></p>
+      <form onsubmit="return submitSalaryForm(event,'${cleanerId}','${from}','${to}')">
+        <div class="field"><label>К выплате, ₽</label><input type="number" id="sf_amount" min="0" step="1" value="${override ? (Number(override.amount)||0) : Math.round(auto)}"></div>
+        <div class="field"><label>Комментарий</label><input type="text" id="sf_note" placeholder="Например: аванс уже выплачен" value="${esc(override?.note||'')}"></div>
+        <div class="form-actions" style="justify-content:space-between;">
+          <div>${override ? `<button type="button" class="btn btn-sm btn-danger" onclick="resetSalaryOverride('${cleanerId}','${from}','${to}')">Сбросить к авто</button>` : ''}</div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+async function submitSalaryForm(ev, cleanerId, from, to){
+  ev.preventDefault();
+  const amount = Number(document.getElementById('sf_amount').value)||0;
+  const note = document.getElementById('sf_note').value.trim();
+  await setDocById('salaryOverrides', salaryOverrideDocId(cleanerId, from, to), {cleanerId, from, to, amount, note, updatedAt:new Date().toISOString()});
+  closeModal();
+  toast('Зарплата сохранена');
+  return false;
+}
+async function resetSalaryOverride(cleanerId, from, to){
+  await deleteDocById('salaryOverrides', salaryOverrideDocId(cleanerId, from, to));
+  closeModal();
+  toast('Возвращено к авто-расчёту');
+}
+async function doDeleteExpense(id){
+  await deleteDocById('expenses', id);
+  toast('Расход удалён');
+}
+</script>
+<script>
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
