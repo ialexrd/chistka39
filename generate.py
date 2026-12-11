@@ -1436,7 +1436,7 @@ def header(current_path):
         <small>{esc(SITE["work_hours_short"])}</small>
       </div>
       <a href="#zayavka" class="btn btn-primary btn-sm" data-popup-order>{icon("phone", 16)} Вызвать мастера</a>
-      <button class="burger" data-burger aria-label="Открыть меню" aria-expanded="false"><span></span></button>
+      <button class="burger" data-burger aria-expanded="false"><span class="burger-label">Меню сайта</span><span class="burger-arrow" aria-hidden="true">→</span><span class="burger-icon" aria-hidden="true"><span class="burger-lines"></span></span></button>
     </div>
   </div>
   <nav class="mobile-nav" data-mobile-nav aria-label="Мобильная навигация">

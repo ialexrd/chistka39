@@ -109,8 +109,13 @@ button{ font-family: inherit; cursor: pointer; }
 .header-phone{ font-weight: 800; font-size: 16px; color: var(--color-ink); white-space: nowrap; }
 .header-phone small{ display:block; font-weight: 600; font-size: 11px; color: var(--color-ink-soft); }
 
-.burger{ display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--color-border); background: #fff; align-items: center; justify-content: center; }
-.burger span, .burger span::before, .burger span::after{ content:''; display:block; width: 20px; height: 2px; background: var(--color-ink); position: relative; transition: all .2s ease; }
+.burger{ display: none; min-height: 44px; padding: 0; gap: 7px; border: 0; background: transparent; align-items: center; justify-content: center; color: var(--color-ink); cursor: pointer; }
+.burger-label{ font-size: 13px; font-weight: 700; white-space: nowrap; }
+.burger-arrow{ color: var(--color-primary); font-size: 17px; line-height: 1; }
+.burger-icon{ display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--color-border); background: #fff; }
+.burger-lines, .burger-lines::before, .burger-lines::after{ content:''; display:block; width: 20px; height: 2px; background: var(--color-ink); position: relative; }
+.burger-lines::before{ position: absolute; top: -6px; }
+.burger-lines::after{ position: absolute; top: 6px; }
 .burger span::before{ position: absolute; top: -6px; }
 .burger span::after{ position: absolute; top: 6px; }
 
